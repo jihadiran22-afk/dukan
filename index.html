@@ -145,7 +145,7 @@
           <i data-lucide="boxes" class="w-8 h-8 text-white"></i>
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">سیستەمی بەڕێوەبردنی مەغزەن و فرۆش</h1>
-        <p class="text-sm text-slate-400 mt-1.5">چوونەژوورەوە بۆ هەژماری مودیر یان شاگرد</p>
+        <p class="text-sm text-slate-400 mt-1.5">چوونەژوورەوە بۆ هەژماری مودیر یان کارمەند</p>
       </div>
 
       <div class="bg-white/95 dark:bg-[#111827]/95 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/20 dark:border-slate-800">
@@ -233,7 +233,7 @@
               onclick="window.fillLogin('shagird1', '1111')"
               class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 border border-slate-200/80 dark:border-slate-700 text-right transition cursor-pointer group"
             >
-              <div class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 group-hover:underline">هەژماری شاگرد</div>
+              <div class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 group-hover:underline">هەژماری کارمەند</div>
               <div class="text-xs font-mono text-slate-600 dark:text-slate-300 mt-0.5 tabular-nums" dir="ltr">shagird1 / 1111</div>
             </button>
           </div>
@@ -272,11 +272,11 @@
         </button>
         <button type="button" data-nav="reports" onclick="window.switchManagerTab('reports')" class="mgr-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
           <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
-          <span>ڕاپۆرتی فرۆش و واتساپ</span>
+          <span>ڕاپۆرتی فرۆش و مەغزەن</span>
         </button>
         <button type="button" data-nav="staff" onclick="window.switchManagerTab('staff')" class="mgr-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
           <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
-          <span>بەڕێوەبردنی شاگردەکان</span>
+          <span>بەڕێوەبردنی کارمەندەکان</span>
         </button>
         <button type="button" data-nav="profile" onclick="window.switchManagerTab('profile')" class="mgr-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
           <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
@@ -337,11 +337,11 @@
           </button>
           <button type="button" data-nav="reports" onclick="window.switchManagerTab('reports'); window.toggleMobileDrawer(false);" class="mgr-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition">
             <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-            <span>ڕاپۆرتی فرۆش و واتساپ</span>
+            <span>ڕاپۆرتی فرۆش و مەغزەن</span>
           </button>
           <button type="button" data-nav="staff" onclick="window.switchManagerTab('staff'); window.toggleMobileDrawer(false);" class="mgr-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition">
             <i data-lucide="users" class="w-4 h-4"></i>
-            <span>بەڕێوەبردنی شاگردەکان</span>
+            <span>بەڕێوەبردنی کارمەندەکان</span>
           </button>
           <button type="button" data-nav="profile" onclick="window.switchManagerTab('profile'); window.toggleMobileDrawer(false);" class="mgr-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
@@ -430,7 +430,7 @@
 
             <div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">شاگردە چالاکەکان</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">کارمەندە چالاکەکان</span>
                 <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
                   <i data-lucide="user-check" class="w-4 h-4"></i>
                 </div>
@@ -496,103 +496,339 @@
         </section>
 
         <!-- =================================================== -->
-        <!-- TAB 2: SALES REPORTS & WHATSAPP                     -->
+        <!-- TAB 2: REPORTS (SALES REPORT + WAREHOUSE REPORT)    -->
         <!-- =================================================== -->
         <section id="mgr-tab-reports" class="hidden space-y-6 animate-fade-up">
-          <div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm space-y-4 no-print">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold text-slate-500 dark:text-slate-400 ml-1">ماوەی خێرا:</span>
-              <button type="button" onclick="window.setReportPreset('today')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-bold transition cursor-pointer">ئەمڕۆ</button>
-              <button type="button" onclick="window.setReportPreset('7days')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-bold transition cursor-pointer">٧ ڕۆژ</button>
-              <button type="button" onclick="window.setReportPreset('month')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-bold transition cursor-pointer">ئەم مانگە</button>
-              <button type="button" onclick="window.setReportPreset('all')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-bold transition cursor-pointer">هەمووی</button>
-            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              <div>
-                <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">لە بەرواری</label>
-                <input id="rep-date-from" type="date" onchange="window.renderReports()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">تا بەرواری</label>
-                <input id="rep-date-to" type="date" onchange="window.renderReports()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">فلتەری ئایتم</label>
-                <select id="rep-item-filter" onchange="window.renderReports()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500">
-                  <option value="all">هەموو ئایتمەکان</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">فلتەری شاگرد</label>
-                <select id="rep-staff-filter" onchange="window.renderReports()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500">
-                  <option value="all">هەموو شاگردەکان</option>
-                </select>
-              </div>
-            </div>
+          <!-- Sub-Tab Switcher (Manager Only) -->
+          <div class="bg-white dark:bg-[#111827] p-2 rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm grid grid-cols-2 gap-2 no-print">
+            <button
+              type="button"
+              id="rep-sub-sales"
+              onclick="window.switchReportSubTab('sales')"
+              class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
+            >
+              <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i>
+              <span>ڕاپۆرتی فرۆشەکان</span>
+            </button>
+            <button
+              type="button"
+              id="rep-sub-inventory"
+              onclick="window.switchReportSubTab('inventory')"
+              class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >
+              <i data-lucide="warehouse" class="w-4 h-4 shrink-0"></i>
+              <span>ڕاکێشانی ڕاپۆرتی مەغزەن</span>
+            </button>
           </div>
 
-          <!-- Filtered Summary Metric Cards -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-            <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
-              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">کۆی مامەڵەکان</div>
-              <div id="rep-sum-count" class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">0</div>
-            </div>
-            <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
-              <div class="text-xs font-semibold text-rose-600 dark:text-rose-400 mb-1">بڕی فرۆشراو / دەرچوو</div>
-              <div id="rep-sum-out" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">0</div>
-            </div>
-            <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
-              <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">بڕی وەرگیراو / هاتوو</div>
-              <div id="rep-sum-in" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">0</div>
-            </div>
-            <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
-              <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">پوختەی گۆڕانکاری</div>
-              <div id="rep-sum-net" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums" dir="ltr">0</div>
-            </div>
-          </div>
+          <!-- ================================================= -->
+          <!-- SUB-PANEL A: SALES REPORT & WHATSAPP              -->
+          <!-- ================================================= -->
+          <div id="rep-panel-sales" class="space-y-6">
+            <div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm space-y-4 no-print">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 ml-1">ماوەی خێرا:</span>
+                <button type="button" onclick="window.setReportPreset('today')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-bold transition cursor-pointer">ئەمڕۆ</button>
+                <button type="button" onclick="window.setReportPreset('7days')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-bold transition cursor-pointer">٧ ڕۆژ</button>
+                <button type="button" onclick="window.setReportPreset('month')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-bold transition cursor-pointer">ئەم مانگە</button>
+                <button type="button" onclick="window.setReportPreset('all')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-bold transition cursor-pointer">هەمووی</button>
+              </div>
 
-          <!-- WhatsApp & Export Action Bar -->
-          <div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm space-y-4 no-print">
-            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-              <div class="flex flex-col sm:flex-row sm:items-start gap-2.5 flex-1">
-                <div class="flex-1 max-w-sm">
-                  <label for="rep-wa-phone" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">ژمارەی مۆبایلی واتساپ (عێراقی یان نێودەوڵەتی)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">لە بەرواری</label>
+                  <input id="rep-date-from" type="date" onchange="window.renderReports()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">تا بەرواری</label>
+                  <input id="rep-date-to" type="date" onchange="window.renderReports()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">فلتەری ئایتم</label>
+                  <select id="rep-item-filter" onchange="window.renderReports()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500">
+                    <option value="all">هەموو ئایتمەکان</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">فلتەری کارمەند</label>
+                  <select id="rep-staff-filter" onchange="window.renderReports()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500">
+                    <option value="all">هەموو کارمەندەکان</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filtered Summary Metric Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+              <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">کۆی مامەڵەکان</div>
+                <div id="rep-sum-count" class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">0</div>
+              </div>
+              <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
+                <div class="text-xs font-semibold text-rose-600 dark:text-rose-400 mb-1">بڕی فرۆشراو / دەرچوو</div>
+                <div id="rep-sum-out" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">0</div>
+              </div>
+              <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
+                <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">بڕی وەرگیراو / هاتوو</div>
+                <div id="rep-sum-in" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">0</div>
+              </div>
+              <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
+                <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">پوختەی گۆڕانکاری</div>
+                <div id="rep-sum-net" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums" dir="ltr">0</div>
+              </div>
+            </div>
+
+            <!-- WhatsApp & Export Action Bar -->
+            <div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm space-y-4 no-print">
+              <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                <div class="flex flex-col sm:flex-row sm:items-start gap-2.5 flex-1">
+                  <div class="flex-1 max-w-sm">
+                    <label for="rep-wa-phone" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">ژمارەی مۆبایلی واتساپ (عێراقی یان نێودەوڵەتی)</label>
+                    <input
+                      id="rep-wa-phone"
+                      type="tel"
+                      dir="ltr"
+                      oninput="window.updateWhatsappUI()"
+                      placeholder="07701234567 یان 9647701234567"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-mono text-left outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
+                    />
+                    <div id="rep-wa-preview-badge" class="mt-2 text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                      <i data-lucide="phone" class="w-3.5 h-3.5 text-slate-400"></i>
+                      <span>ژمارەیەک بنووسە بۆ ناردنی ڕاستەوخۆ، یان بە بەتاڵی جێی بهێڵە بۆ هەڵبژاردنی کەس/گرووپ</span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="window.saveWhatsappPhone()"
+                    class="sm:mt-6 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer shrink-0"
+                  >
+                    پاشەکەوتکردنی ژمارە
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 lg:mt-6">
+                  <a
+                    id="waWebLink"
+                    href="https://api.whatsapp.com/send?text="
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition cursor-pointer"
+                  >
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>ناردن بە واتساپ</span>
+                  </a>
+                  <a
+                    id="waAppLink"
+                    href="whatsapp://send?text="
+                    target="_top"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition cursor-pointer"
+                  >
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <span>کردنەوە لە ئەپی واتساپ</span>
+                  </a>
+                  <a
+                    id="waGroupLink"
+                    href="https://api.whatsapp.com/send?text="
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition cursor-pointer"
+                  >
+                    <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                    <span>ناردن بۆ گرووپ یان کەسێکی تر</span>
+                  </a>
+                  <button
+                    type="button"
+                    onclick="window.copyReportText()"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer"
+                  >
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>کۆپیکردنی دەقی ڕاپۆرت</span>
+                  </button>
+                  <button
+                    id="btn-native-share"
+                    type="button"
+                    onclick="window.nativeShareReport()"
+                    class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-50 dark:bg-sky-500/15 hover:bg-sky-100 dark:hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-xs font-bold transition cursor-pointer"
+                  >
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                    <span>هاوبەشکردنی خێرا (Share)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="window.exportReportsCSV()"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition cursor-pointer"
+                  >
+                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                    <span>داگرتنی ئێکسڵ (CSV)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="window.print()"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer"
+                  >
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    <span>چاپکردن</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-1">
+                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
                   <input
-                    id="rep-wa-phone"
-                    type="tel"
-                    dir="ltr"
-                    oninput="window.updateWhatsappUI()"
-                    placeholder="07701234567 یان 9647701234567"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-mono text-left outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
+                    id="rep-wa-include-stock"
+                    type="checkbox"
+                    checked
+                    onchange="window.updateWhatsappUI()"
+                    class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300"
                   />
-                  <div id="rep-wa-preview-badge" class="mt-2 text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                    <i data-lucide="phone" class="w-3.5 h-3.5 text-slate-400"></i>
-                    <span>ژمارەیەک بنووسە بۆ ناردنی ڕاستەوخۆ، یان بە بەتاڵی جێی بهێڵە بۆ هەڵبژاردنی کەس/گرووپ</span>
+                  <span class="text-xs font-bold text-slate-700 dark:text-slate-300">پیشاندانی بڕی ئێستای مەغزەن لە نامەی واتساپدا (کاتێک ئایتمێک دیاری دەکەیت تەنها هی ئەو ئایتمە پیشان دەدات)</span>
+                </label>
+              </div>
+
+              <details open class="group rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+                <summary class="px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer flex items-center justify-between select-none hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition">
+                  <span class="inline-flex items-center gap-2">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+                    <span>پێشبینینی دەقی نامەی واتساپ</span>
+                  </span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <div class="px-4 pb-4 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+                  <pre id="rep-wa-text-preview" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-white dark:bg-[#111827] p-3.5 rounded-xl border border-slate-200/60 dark:border-slate-800 max-h-64 overflow-y-auto"></pre>
+                </div>
+              </details>
+
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                  <input
+                    id="rep-wa-generated-link"
+                    type="text"
+                    readonly
+                    dir="ltr"
+                    class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-600 dark:text-slate-300 outline-none select-all"
+                  />
+                  <button
+                    type="button"
+                    onclick="window.copyWhatsappLink()"
+                    class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300/80 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition cursor-pointer shrink-0"
+                  >
+                    <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                    <span>کۆپیکردنی لینک</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filtered Sales Table Card -->
+            <div class="print-card bg-white dark:bg-[#111827] rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm overflow-hidden">
+              <div class="px-5 py-4 border-b border-[#E5E9F2] dark:border-slate-800 flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">تۆماری فرۆشەکان</h3>
+                <span id="rep-table-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold tabular-nums">0 مامەڵە</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right text-sm">
+                  <thead class="bg-slate-50 dark:bg-slate-900/60 text-xs font-bold text-slate-500 dark:text-slate-400 border-b border-[#E5E9F2] dark:border-slate-800">
+                    <tr>
+                      <th class="px-4 py-3">بەروار و کات</th>
+                      <th class="px-4 py-3">کارمەند</th>
+                      <th class="px-4 py-3">فرۆشراو (دەرچوو)</th>
+                      <th class="px-4 py-3">بەرامبەر (هاتوو)</th>
+                      <th class="px-4 py-3">تێبینی</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rep-sales-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================================================= -->
+          <!-- SUB-PANEL B: WAREHOUSE REPORT (MANAGER ONLY)      -->
+          <!-- ================================================= -->
+          <div id="rep-panel-inventory" class="hidden space-y-6">
+            <!-- Warehouse Report Header & Filters -->
+            <div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm space-y-4 no-print">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="warehouse" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">ڕاکێشانی ڕاپۆرتی مەغزەن (تایبەت بە مودیر)</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">بڕی ئێستای هەموو کاڵاکانی ناو مەغزەن و جووڵەکانیان بە شێوەی زیندوو</p>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onclick="window.saveWhatsappPhone()"
-                  class="sm:mt-6 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer shrink-0"
-                >
-                  پاشەکەوتکردنی ژمارە
-                </button>
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                  <span>تەنها مودیر</span>
+                </span>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2.5 lg:mt-6">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">گەڕان بەدوای ئایتم</label>
+                  <input
+                    id="inv-rep-search"
+                    type="text"
+                    oninput="window.renderInventoryReport()"
+                    placeholder="ناوی ئایتم بنووسە..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">دیاریکردنی ئایتم</label>
+                  <select id="inv-rep-item-filter" onchange="window.renderInventoryReport()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500">
+                    <option value="all">هەموو ئایتمەکانی مەغزەن</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">دۆخی مەغزەن</label>
+                  <select id="inv-rep-status-filter" onchange="window.renderInventoryReport()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500">
+                    <option value="all">هەموو دۆخەکان</option>
+                    <option value="available">بەردەست لە مەغزەن (زیاتر لە ٠)</option>
+                    <option value="low">کەمبوو (٥ یان کەمتر)</option>
+                    <option value="zero">نەماوە (٠ یان کەمتر)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Warehouse Summary Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+              <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">کۆی جۆری ئایتمەکان</div>
+                <div id="inv-rep-total-types" class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">0</div>
+              </div>
+              <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
+                <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">ئایتمە بەردەستەکان</div>
+                <div id="inv-rep-available-count" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">0</div>
+              </div>
+              <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
+                <div class="text-xs font-semibold text-amber-600 dark:text-amber-400 mb-1">ئایتمە کەمبووەکان (≤ ٥)</div>
+                <div id="inv-rep-low-count" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">0</div>
+              </div>
+              <div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
+                <div class="text-xs font-semibold text-rose-600 dark:text-rose-400 mb-1">ئایتمە نەماوەکان (≤ ٠)</div>
+                <div id="inv-rep-zero-count" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">0</div>
+              </div>
+            </div>
+
+            <!-- Warehouse Export & WhatsApp Actions -->
+            <div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm space-y-4 no-print">
+              <div class="flex flex-wrap items-center gap-2.5">
                 <a
-                  id="waWebLink"
+                  id="invWaWebLink"
                   href="https://api.whatsapp.com/send?text="
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition cursor-pointer"
                 >
                   <i data-lucide="message-circle" class="w-4 h-4"></i>
-                  <span>ناردن بە واتساپ</span>
+                  <span>ناردنی ڕاپۆرتی مەغزەن بە واتساپ</span>
                 </a>
                 <a
-                  id="waAppLink"
+                  id="invWaAppLink"
                   href="whatsapp://send?text="
                   target="_top"
                   class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition cursor-pointer"
@@ -601,7 +837,7 @@
                   <span>کردنەوە لە ئەپی واتساپ</span>
                 </a>
                 <a
-                  id="waGroupLink"
+                  id="invWaGroupLink"
                   href="https://api.whatsapp.com/send?text="
                   target="_blank"
                   rel="noopener noreferrer"
@@ -612,28 +848,19 @@
                 </a>
                 <button
                   type="button"
-                  onclick="window.copyReportText()"
+                  onclick="window.copyInvReportText()"
                   class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer"
                 >
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                  <span>کۆپیکردنی دەقی ڕاپۆرت</span>
-                </button>
-                <button
-                  id="btn-native-share"
-                  type="button"
-                  onclick="window.nativeShareReport()"
-                  class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-50 dark:bg-sky-500/15 hover:bg-sky-100 dark:hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-xs font-bold transition cursor-pointer"
-                >
-                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                  <span>هاوبەشکردنی خێرا (Share)</span>
+                  <span>کۆپیکردنی دەقی مەغزەن</span>
                 </button>
                 <button
                   type="button"
-                  onclick="window.exportReportsCSV()"
+                  onclick="window.exportInventoryReportCSV()"
                   class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition cursor-pointer"
                 >
                   <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-                  <span>داگرتنی ئێکسڵ (CSV)</span>
+                  <span>داگرتنی ئێکسڵی مەغزەن (CSV)</span>
                 </button>
                 <button
                   type="button"
@@ -641,82 +868,65 @@
                   class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer"
                 >
                   <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                  <span>چاپکردن</span>
+                  <span>چاپکردن / PDF</span>
                 </button>
               </div>
-            </div>
 
-            <!-- Toggle to include/exclude current warehouse balance in WhatsApp report -->
-            <div class="pt-1">
-              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                <input
-                  id="rep-wa-include-stock"
-                  type="checkbox"
-                  checked
-                  onchange="window.updateWhatsappUI()"
-                  class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300"
-                />
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">پیشاندانی بڕی ئێستای مەغزەن لە نامەی واتساپدا (کاتێک ئایتمێک دیاری دەکەیت تەنها هی ئەو ئایتمە پیشان دەدات)</span>
-              </label>
-            </div>
-
-            <!-- Collapsible Live WhatsApp Message Preview -->
-            <details open class="group rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-              <summary class="px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer flex items-center justify-between select-none hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition">
-                <span class="inline-flex items-center gap-2">
-                  <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
-                  <span>پێشبینینی دەقی نامەی واتساپ</span>
-                </span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
-              </summary>
-              <div class="px-4 pb-4 pt-1 border-t border-slate-200/70 dark:border-slate-800">
-                <pre id="rep-wa-text-preview" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-white dark:bg-[#111827] p-3.5 rounded-xl border border-slate-200/60 dark:border-slate-800 max-h-64 overflow-y-auto"></pre>
+              <div>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                  <input
+                    id="inv-rep-include-movements"
+                    type="checkbox"
+                    onchange="window.renderInventoryReport()"
+                    class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"
+                  />
+                  <span class="text-xs font-bold text-slate-700 dark:text-slate-300">پیشاندانی کۆی دەرچوو (فرۆش) و هاتووی هەر ئایتمێک لە نامەی واتساپدا</span>
+                </label>
               </div>
-            </details>
 
-            <!-- Copyable Generated WhatsApp Link Box -->
-            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <input
-                  id="rep-wa-generated-link"
-                  type="text"
-                  readonly
-                  dir="ltr"
-                  class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-600 dark:text-slate-300 outline-none select-all"
-                />
-                <button
-                  type="button"
-                  onclick="window.copyWhatsappLink()"
-                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300/80 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition cursor-pointer shrink-0"
-                >
-                  <i data-lucide="link" class="w-3.5 h-3.5"></i>
-                  <span>کۆپیکردنی لینک</span>
-                </button>
+              <details open class="group rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+                <summary class="px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer flex items-center justify-between select-none hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition">
+                  <span class="inline-flex items-center gap-2">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+                    <span>پێشبینینی دەقی ڕاپۆرتی مەغزەن بۆ واتساپ</span>
+                  </span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <div class="px-4 pb-4 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+                  <pre id="inv-rep-wa-preview" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-white dark:bg-[#111827] p-3.5 rounded-xl border border-slate-200/60 dark:border-slate-800 max-h-64 overflow-y-auto"></pre>
+                </div>
+              </details>
+            </div>
+
+            <!-- Detailed Warehouse Inventory Table -->
+            <div class="print-card bg-white dark:bg-[#111827] rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm overflow-hidden">
+              <div class="px-5 py-4 border-b border-[#E5E9F2] dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">خشتەی وردەکاری ڕاپۆرتی مەغزەن</h3>
+                  <p id="inv-rep-timestamp" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums"></p>
+                </div>
+                <span id="inv-rep-table-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold tabular-nums">0 ئایتم</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right text-sm">
+                  <thead class="bg-slate-50 dark:bg-slate-900/60 text-xs font-bold text-slate-500 dark:text-slate-400 border-b border-[#E5E9F2] dark:border-slate-800">
+                    <tr>
+                      <th class="px-4 py-3">#</th>
+                      <th class="px-4 py-3">ناوی ئایتم</th>
+                      <th class="px-4 py-3">یەکە</th>
+                      <th class="px-4 py-3">بڕی ئێستای مەغزەن</th>
+                      <th class="px-4 py-3">کۆی دەرچوو (فرۆش)</th>
+                      <th class="px-4 py-3">کۆی هاتوو</th>
+                      <th class="px-4 py-3">دەستکاری دەستی</th>
+                      <th class="px-4 py-3">دۆخ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inv-rep-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+                </table>
               </div>
             </div>
           </div>
 
-          <!-- Filtered Sales Table Card -->
-          <div class="print-card bg-white dark:bg-[#111827] rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-[#E5E9F2] dark:border-slate-800 flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">تۆماری فرۆشەکان</h3>
-              <span id="rep-table-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold tabular-nums">0 مامەڵە</span>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-right text-sm">
-                <thead class="bg-slate-50 dark:bg-slate-900/60 text-xs font-bold text-slate-500 dark:text-slate-400 border-b border-[#E5E9F2] dark:border-slate-800">
-                  <tr>
-                    <th class="px-4 py-3">بەروار و کات</th>
-                    <th class="px-4 py-3">شاگرد</th>
-                    <th class="px-4 py-3">فرۆشراو (دەرچوو)</th>
-                    <th class="px-4 py-3">بەرامبەر (هاتوو)</th>
-                    <th class="px-4 py-3">تێبینی</th>
-                  </tr>
-                </thead>
-                <tbody id="rep-sales-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
-              </table>
-            </div>
-          </div>
         </section>
 
         <!-- =================================================== -->
@@ -726,8 +936,8 @@
           <div class="bg-white dark:bg-[#111827] rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm overflow-hidden">
             <div class="p-4 sm:p-5 border-b border-[#E5E9F2] dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">بەڕێوەبردنی هەژماری شاگردەکان</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">تەنها مودیر دەتوانێت شاگرد زیاد بکات، ڕایبگرێت یان وشەی نهێنی بۆ بگۆڕێت.</p>
+                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">بەڕێوەبردنی هەژماری کارمەندەکان</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">تەنها مودیر دەتوانێت کارمەند زیاد بکات، ڕایبگرێت یان وشەی نهێنی بۆ بگۆڕێت.</p>
               </div>
               <button
                 type="button"
@@ -735,7 +945,7 @@
                 class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md shadow-indigo-600/20 transition cursor-pointer shrink-0"
               >
                 <i data-lucide="user-plus" class="w-4 h-4"></i>
-                <span>زیادکردنی شاگردی نوێ</span>
+                <span>زیادکردنی کارمەندی نوێ</span>
               </button>
             </div>
 
@@ -743,7 +953,7 @@
               <table class="w-full text-right text-sm">
                 <thead class="bg-slate-50 dark:bg-slate-900/60 text-xs font-bold text-slate-500 dark:text-slate-400 border-b border-[#E5E9F2] dark:border-slate-800">
                   <tr>
-                    <th class="px-5 py-3.5">ناوی شاگرد</th>
+                    <th class="px-5 py-3.5">ناوی کارمەند</th>
                     <th class="px-5 py-3.5">ناوی بەکارهێنەر</th>
                     <th class="px-5 py-3.5">دۆخ</th>
                     <th class="px-5 py-3.5">ژمارەی فرۆش</th>
@@ -914,7 +1124,7 @@
       </button>
       <button type="button" data-mnav="staff" onclick="window.switchManagerTab('staff')" class="mgr-mnav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-bold transition">
         <i data-lucide="users" class="w-5 h-5"></i>
-        <span>شاگرد</span>
+        <span>کارمەند</span>
       </button>
       <button type="button" data-mnav="profile" onclick="window.switchManagerTab('profile')" class="mgr-mnav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-bold transition">
         <i data-lucide="shield-check" class="w-5 h-5"></i>
@@ -937,9 +1147,9 @@
           <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">پەڕەی فرۆشتنی شاگرد</h1>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">پەڕەی فرۆشتنی کارمەند</h1>
           <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-            <span id="staff-header-name" class="font-bold text-indigo-600 dark:text-indigo-400">شاگرد</span>
+            <span id="staff-header-name" class="font-bold text-indigo-600 dark:text-indigo-400">کارمەند</span>
             <span>•</span>
             <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
@@ -1185,14 +1395,14 @@
   <div id="modal-add-staff" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white dark:bg-[#111827] rounded-3xl w-full max-w-md p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between mb-5">
-        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">زیادکردنی هەژماری شاگرد</h3>
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">زیادکردنی هەژماری کارمەند</h3>
         <button type="button" onclick="window.closeModal('modal-add-staff')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <form id="form-add-staff" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">ناوی شاگرد *</label>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">ناوی کارمەند *</label>
           <input id="staff-new-name" type="text" required placeholder="بۆ نموونە: ئارام ئەحمەد" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500" />
         </div>
         <div>
@@ -1215,7 +1425,7 @@
     <div class="bg-white dark:bg-[#111827] rounded-3xl w-full max-w-sm p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">گۆڕینی وشەی نهێنی شاگرد</h3>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">گۆڕینی وشەی نهێنی کارمەند</h3>
           <p id="reset-staff-label" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mt-0.5"></p>
         </div>
         <button type="button" onclick="window.closeModal('modal-reset-pass')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
@@ -1314,6 +1524,7 @@
       },
       currentUser: null,
       activeTab: 'inventory',
+      reportSubTab: 'sales',
       useMemoryFallback: false
     };
 
@@ -1459,7 +1670,7 @@
 
       state.users = [
         { id: 'mgr_default', role: 'manager', username: 'admin', password: '1234', displayName: 'مودیر', active: true, createdAt: new Date().toISOString() },
-        { id: 'staff_default', role: 'staff', username: 'shagird1', password: '1111', displayName: 'شاگردی یەکەم', active: true, createdAt: new Date().toISOString() }
+        { id: 'staff_default', role: 'staff', username: 'shagird1', password: '1111', displayName: 'کارمەندی یەکەم', active: true, createdAt: new Date().toISOString() }
       ];
       state.items = [
         { id: 'item_iqd', name: 'دینار (نەقد)', unit: 'د.ع', quantity: 5000000, createdAt: new Date().toISOString() },
@@ -1487,7 +1698,7 @@
           role: 'staff',
           username: 'shagird1',
           password: '1111',
-          displayName: 'شاگردی یەکەم',
+          displayName: 'کارمەندی یەکەم',
           active: true,
           createdAt: new Date().toISOString()
         });
@@ -1660,6 +1871,7 @@
       const rec = document.getElementById('prof-recovery-code');
       if (rec && document.activeElement !== rec) rec.value = state.settings.recoveryCode || '9999';
       window.updateWhatsappUI();
+      window.renderInventoryReport();
     }
 
     function renderActiveView() {
@@ -1669,7 +1881,10 @@
         window.renderInventory();
         renderAdjustments();
         populateReportFilters();
-        if (state.activeTab === 'reports') window.renderReports();
+        if (state.activeTab === 'reports') {
+          window.renderReports();
+          window.renderInventoryReport();
+        }
         renderStaffTable();
         syncProfileForm();
       } else {
@@ -1679,12 +1894,12 @@
     }
 
     // ---------------------------------------------------------
-    // MANAGER: Tab Switching
+    // MANAGER: Tab & Report Sub-Tab Switching
     // ---------------------------------------------------------
     const TAB_TITLES = {
       inventory: 'داشبۆرد و مەغزەن',
-      reports: 'ڕاپۆرتی فرۆش و واتساپ',
-      staff: 'بەڕێوەبردنی شاگردەکان',
+      reports: 'ڕاپۆرتی فرۆش و مەغزەن',
+      staff: 'بەڕێوەبردنی کارمەندەکان',
       profile: 'ڕێکخستنی مودیر',
       backup: 'بەستنەوە بە جیمەیڵ و پاشەکەوت'
     };
@@ -1715,6 +1930,29 @@
       });
 
       renderActiveView();
+    };
+
+    window.switchReportSubTab = (sub) => {
+      if (!state.currentUser || state.currentUser.role !== 'manager') return;
+      state.reportSubTab = sub;
+      const isSales = sub === 'sales';
+
+      document.getElementById('rep-panel-sales').classList.toggle('hidden', !isSales);
+      document.getElementById('rep-panel-inventory').classList.toggle('hidden', isSales);
+
+      const btnSales = document.getElementById('rep-sub-sales');
+      const btnInv = document.getElementById('rep-sub-inventory');
+
+      if (isSales) {
+        btnSales.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer bg-indigo-600 text-white shadow-md shadow-indigo-600/20';
+        btnInv.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+        window.renderReports();
+      } else {
+        btnInv.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer bg-indigo-600 text-white shadow-md shadow-indigo-600/20';
+        btnSales.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+        window.renderInventoryReport();
+      }
+      lucide.createIcons();
     };
 
     // ---------------------------------------------------------
@@ -1945,10 +2183,18 @@
         state.items.map(i => `<option value="${i.id}">${escapeHtml(i.name)}</option>`).join('');
       if ([...itemSel.options].some(o => o.value === prevItem)) itemSel.value = prevItem;
 
+      const invItemSel = document.getElementById('inv-rep-item-filter');
+      if (invItemSel) {
+        const prevInvItem = invItemSel.value;
+        invItemSel.innerHTML = `<option value="all">هەموو ئایتمەکانی مەغزەن</option>` +
+          state.items.map(i => `<option value="${i.id}">${escapeHtml(i.name)}</option>`).join('');
+        if ([...invItemSel.options].some(o => o.value === prevInvItem)) invItemSel.value = prevInvItem;
+      }
+
       const staffSel = document.getElementById('rep-staff-filter');
       const prevStaff = staffSel.value;
       const staffUsers = state.users.filter(u => u.role === 'staff');
-      staffSel.innerHTML = `<option value="all">هەموو شاگردەکان</option>` +
+      staffSel.innerHTML = `<option value="all">هەموو کارمەندەکان</option>` +
         staffUsers.map(u => `<option value="${u.id}">${escapeHtml(u.displayName || u.username)}</option>`).join('');
       if ([...staffSel.options].some(o => o.value === prevStaff)) staffSel.value = prevStaff;
     }
@@ -2055,7 +2301,7 @@
         lines.push(`🏷️ ئایتمی دیاریکراو: *${selectedItem.name}*`);
       }
       if (selectedStaff) {
-        lines.push(`👤 شاگرد: ${selectedStaff.displayName || selectedStaff.username}`);
+        lines.push(`👤 کارمەند: ${selectedStaff.displayName || selectedStaff.username}`);
       }
 
       lines.push(
@@ -2149,6 +2395,7 @@
           lucide.createIcons({ nodes: [badge] });
         }
       }
+      window.renderInventoryReport();
     };
 
     window.saveWhatsappPhone = async () => {
@@ -2191,7 +2438,7 @@
 
     window.exportReportsCSV = () => {
       const { filtered } = getFilteredReportData();
-      const headers = ['بەروار و کات', 'شاگرد', 'کاڵای فرۆشراو', 'بڕی فرۆشراو', 'کاڵای بەرامبەر', 'بڕی وەرگیراو', 'تێبینی'];
+      const headers = ['بەروار و کات', 'کارمەند', 'کاڵای فرۆشراو', 'بڕی فرۆشراو', 'کاڵای بەرامبەر', 'بڕی وەرگیراو', 'تێبینی'];
       const rows = filtered.map(s => [
         formatDateTime(s.createdAt), s.staffName, s.soldItemName, s.soldQty, s.receivedItemName, s.receivedQty, s.note || ''
       ]);
@@ -2205,13 +2452,185 @@
     };
 
     // ---------------------------------------------------------
+    // MANAGER ONLY: Warehouse / Inventory Report Extraction
+    // ---------------------------------------------------------
+    function getInventoryReportRows() {
+      const searchQ = (document.getElementById('inv-rep-search')?.value || '').trim().toLowerCase();
+      const itemFilter = document.getElementById('inv-rep-item-filter')?.value || 'all';
+      const statusFilter = document.getElementById('inv-rep-status-filter')?.value || 'all';
+
+      const rows = state.items.map(item => {
+        const qty = Number(item.quantity) || 0;
+        let totalOut = 0;
+        let totalIn = 0;
+        state.sales.forEach(s => {
+          if (s.soldItemId === item.id) totalOut += Number(s.soldQty) || 0;
+          if (s.receivedItemId === item.id) totalIn += Number(s.receivedQty) || 0;
+        });
+        let totalAdj = 0;
+        state.adjustments.forEach(a => {
+          if (a.itemId === item.id) totalAdj += Number(a.change) || 0;
+        });
+
+        let status = 'available';
+        if (qty <= 0) status = 'zero';
+        else if (qty <= 5) status = 'low';
+
+        return {
+          ...item,
+          qty,
+          totalOut,
+          totalIn,
+          totalAdj,
+          status
+        };
+      });
+
+      const filtered = rows.filter(r => {
+        if (itemFilter !== 'all' && r.id !== itemFilter) return false;
+        if (searchQ && !(r.name || '').toLowerCase().includes(searchQ) && !(r.unit || '').toLowerCase().includes(searchQ)) return false;
+        if (statusFilter === 'available' && r.qty <= 0) return false;
+        if (statusFilter === 'low' && (r.qty <= 0 || r.qty > 5)) return false;
+        if (statusFilter === 'zero' && r.qty > 0) return false;
+        return true;
+      });
+
+      return { allRows: rows, filtered };
+    }
+
+    function buildInventoryReportText() {
+      const { filtered } = getInventoryReportRows();
+      const includeMovements = document.getElementById('inv-rep-include-movements')?.checked === true;
+      const nowStr = formatDateTime(new Date().toISOString());
+
+      const lines = [
+        `📦 *ڕاپۆرتی گشتی مەغزەن (تایبەت بە مودیر)*`,
+        `🕒 کاتی ڕاکێشان: ${nowStr}`,
+        `📊 ژمارەی ئایتمەکان: ${formatNum(filtered.length)}`,
+        ''
+      ];
+
+      if (!filtered.length) {
+        lines.push('هیچ ئایتمێک بەپێی ئەم فلتەرە نەدۆزرایەوە.');
+      } else {
+        filtered.forEach((r, idx) => {
+          const statusIcon = r.status === 'zero' ? '🔴' : r.status === 'low' ? '🟡' : '🟢';
+          let line = `${idx + 1}. ${statusIcon} *${r.name}*: ${formatNum(r.qty)} ${r.unit || ''}`.trim();
+          if (includeMovements) {
+            line += ` (دەرچوو: ${formatNum(r.totalOut)} | هاتوو: ${formatNum(r.totalIn)})`;
+          }
+          lines.push(line);
+        });
+      }
+
+      let fullText = lines.join('\n');
+      while (encodeURIComponent(fullText).length > 1700 && fullText.length > 100) {
+        fullText = fullText.slice(0, -60);
+      }
+      if (fullText.length < lines.join('\n').length) {
+        fullText = fullText.trim() + '\n...\n(ڕاپۆرتەکە کورتکرایەوە بۆ گونجان لەگەڵ واتساپ)';
+      }
+      return fullText;
+    }
+
+    window.renderInventoryReport = () => {
+      if (!state.currentUser || state.currentUser.role !== 'manager') return;
+      const tbody = document.getElementById('inv-rep-tbody');
+      if (!tbody) return;
+
+      const { allRows, filtered } = getInventoryReportRows();
+
+      const totalTypes = allRows.length;
+      const availableCount = allRows.filter(r => r.qty > 0).length;
+      const lowCount = allRows.filter(r => r.qty > 0 && r.qty <= 5).length;
+      const zeroCount = allRows.filter(r => r.qty <= 0).length;
+
+      document.getElementById('inv-rep-total-types').textContent = formatNum(totalTypes);
+      document.getElementById('inv-rep-available-count').textContent = formatNum(availableCount);
+      document.getElementById('inv-rep-low-count').textContent = formatNum(lowCount);
+      document.getElementById('inv-rep-zero-count').textContent = formatNum(zeroCount);
+      document.getElementById('inv-rep-table-badge').textContent = `${formatNum(filtered.length)} ئایتم`;
+      document.getElementById('inv-rep-timestamp').textContent = `کاتی نوێکردنەوە: ${formatDateTime(new Date().toISOString())}`;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-xs text-slate-400">هیچ ئایتمێک لە مەغزەندا نەدۆزرایەوە.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map((r, idx) => {
+          let statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-xs font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>بەردەست</span>`;
+          if (r.status === 'zero') {
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 text-xs font-bold"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>نەماوە</span>`;
+          } else if (r.status === 'low') {
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 text-xs font-bold"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>کەمبوو</span>`;
+          }
+
+          const adjText = r.totalAdj === 0
+            ? '0'
+            : `${r.totalAdj > 0 ? '+' : ''}${formatNum(r.totalAdj)}`;
+
+          return `
+            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+              <td class="px-4 py-3 text-xs text-slate-400 tabular-nums">${idx + 1}</td>
+              <td class="px-4 py-3 font-extrabold text-slate-900 dark:text-white">${escapeHtml(r.name)}</td>
+              <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">${escapeHtml(r.unit || '-')}</td>
+              <td class="px-4 py-3 text-sm sm:text-base font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums" dir="ltr">${formatNum(r.qty)}</td>
+              <td class="px-4 py-3 text-xs font-bold text-rose-600 dark:text-rose-400 tabular-nums" dir="ltr">-${formatNum(r.totalOut)}</td>
+              <td class="px-4 py-3 text-xs font-bold text-emerald-600 dark:text-emerald-400 tabular-nums" dir="ltr">+${formatNum(r.totalIn)}</td>
+              <td class="px-4 py-3 text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums" dir="ltr">${adjText}</td>
+              <td class="px-4 py-3">${statusBadge}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const invText = buildInventoryReportText();
+      const encodedInv = encodeURIComponent(invText);
+      const previewEl = document.getElementById('inv-rep-wa-preview');
+      if (previewEl) previewEl.textContent = invText;
+
+      const rawVal = (document.getElementById('rep-wa-phone')?.value || state.settings.whatsappPhone || '').trim();
+      const normPhone = normalizeIraqWhatsApp(rawVal);
+
+      const waWeb = document.getElementById('invWaWebLink');
+      const waApp = document.getElementById('invWaAppLink');
+      const waGroup = document.getElementById('invWaGroupLink');
+      const groupHref = `https://api.whatsapp.com/send?text=${encodedInv}`;
+
+      if (waGroup) waGroup.href = groupHref;
+      if (normPhone) {
+        if (waWeb) waWeb.href = `https://api.whatsapp.com/send?phone=${normPhone}&text=${encodedInv}`;
+        if (waApp) waApp.href = `whatsapp://send?phone=${normPhone}&text=${encodedInv}`;
+      } else {
+        if (waWeb) waWeb.href = groupHref;
+        if (waApp) waApp.href = `whatsapp://send?text=${encodedInv}`;
+      }
+    };
+
+    window.copyInvReportText = () => copyTextSafe(buildInventoryReportText());
+
+    window.exportInventoryReportCSV = () => {
+      const { filtered } = getInventoryReportRows();
+      const headers = ['ناوی ئایتم', 'یەکە', 'بڕی ئێستای مەغزەن', 'کۆی دەرچوو (فرۆش)', 'کۆی هاتوو', 'دەستکاری دەستی', 'دۆخ'];
+      const rows = filtered.map(r => {
+        const statusLabel = r.status === 'zero' ? 'نەماوە' : r.status === 'low' ? 'کەمبوو' : 'بەردەست';
+        return [r.name, r.unit || '', r.qty, r.totalOut, r.totalIn, r.totalAdj, statusLabel];
+      });
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `warehouse_report_${todayISO()}.csv`;
+      link.click();
+      showToast('فایلی ئێکسڵی مەغزەن (CSV) دابەزێنرا');
+    };
+
+    // ---------------------------------------------------------
     // MANAGER: Staff Management
     // ---------------------------------------------------------
     function renderStaffTable() {
       const staff = state.users.filter(u => u.role === 'staff');
       const tbody = document.getElementById('staff-tbody');
       if (!staff.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-10 text-center text-sm text-slate-400">هیچ شاگردێک زیاد نەکراوە.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-10 text-center text-sm text-slate-400">هیچ کارمەندێک زیاد نەکراوە.</td></tr>`;
         return;
       }
       tbody.innerHTML = staff.map(u => {
@@ -2267,7 +2686,7 @@
           await addDoc(pubCol('users'), payload);
         }
         window.closeModal('modal-add-staff');
-        showToast('هەژماری شاگرد دروست کرا');
+        showToast('هەژماری کارمەند دروست کرا');
       } catch (err) {
         showToast('هەڵە لە دروستکردنی هەژمار', 'error');
       }
@@ -2297,7 +2716,7 @@
           await updateDoc(pubDoc('users', id), { password: newPass });
         }
         window.closeModal('modal-reset-pass');
-        showToast('وشەی نهێنی شاگرد گۆڕدرا');
+        showToast('وشەی نهێنی کارمەند گۆڕدرا');
       } catch (err) {
         showToast('هەڵە لە گۆڕینی وشەی نهێنی', 'error');
       }
@@ -2325,7 +2744,7 @@
     window.deleteStaff = (id) => {
       const u = state.users.find(x => x.id === id);
       if (!u) return;
-      askConfirm('سڕینەوەی شاگرد', `دڵنیایت دەتەوێت هەژماری «${u.displayName}» بسڕیتەوە؟`, async () => {
+      askConfirm('سڕینەوەی کارمەند', `دڵنیایت دەتەوێت هەژماری «${u.displayName}» بسڕیتەوە؟`, async () => {
         try {
           if (state.useMemoryFallback) {
             state.users = state.users.filter(x => x.id !== id);
@@ -2335,7 +2754,7 @@
             if (!authUser) return;
             await deleteDoc(pubDoc('users', id));
           }
-          showToast('هەژماری شاگرد سڕایەوە');
+          showToast('هەژماری کارمەند سڕایەوە');
         } catch (err) {
           showToast('هەڵە لە سڕینەوە', 'error');
         }
