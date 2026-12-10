@@ -1137,9 +1137,7 @@
           const latest = getSheetQueue().filter(item => !sentIds.has(item.id));
           saveSheetQueue(latest);
           updateSheetQueueBadge();
-          if (!silent || latest.length === 0) {
-            if (!silent) showToast(`${formatNum(sentIds.size)} تۆمار بە سەرکەوتوویی نێردرا بۆ گۆگڵ شیت`);
-          }
+          if (!silent) showToast(`${formatNum(sentIds.size)} تۆمار بە سەرکەوتوویی نێردرا بۆ گۆگڵ شیت`);
         } else if (!silent) {
           showToast('نەتوانرا بنێردرێت؛ دواتر خۆی هەوڵدەداتەوە', 'error');
         }
