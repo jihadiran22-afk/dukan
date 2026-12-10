@@ -747,7 +747,6 @@
           <!-- SUB-PANEL B: WAREHOUSE REPORT (MANAGER ONLY)      -->
           <!-- ================================================= -->
           <div id="rep-panel-inventory" class="hidden space-y-6">
-            <!-- Warehouse Report Header & Filters -->
             <div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm space-y-4 no-print">
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
@@ -1189,6 +1188,7 @@
 
         <form id="staff-sale-form" class="space-y-5">
           <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 items-center">
+            <!-- SOLD ITEM (BOX A) WITH SEARCHABLE DROPDOWN -->
             <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-500/10 border border-rose-200/80 dark:border-rose-500/25 space-y-3.5">
               <div class="flex items-center justify-between">
                 <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-700 dark:text-rose-400">
@@ -1198,8 +1198,48 @@
                 <span id="sale-a-stock-badge" class="px-2 py-0.5 rounded-lg bg-white/80 dark:bg-slate-900/80 text-[11px] font-bold text-slate-600 dark:text-slate-300 tabular-nums">مەغزەن: 0</span>
               </div>
 
-              <div>
-                <select id="sale-item-a" required onchange="window.updateSalePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-500/30 text-sm font-bold text-slate-800 dark:text-white outline-none focus:border-rose-500"></select>
+              <!-- Searchable Custom Dropdown A -->
+              <div class="relative" id="sale-dropdown-a">
+                <input type="hidden" id="sale-item-a" />
+                <button
+                  type="button"
+                  id="sale-trigger-a"
+                  onclick="window.toggleSaleDropdown('a')"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-500/30 text-sm font-bold text-slate-800 dark:text-white flex items-center justify-between gap-2 outline-none focus:border-rose-500 transition cursor-pointer"
+                >
+                  <span id="sale-trigger-label-a" class="truncate">هەڵبژاردنی ئایتم...</span>
+                  <i data-lucide="chevrons-up-down" class="w-4 h-4 text-rose-500 shrink-0"></i>
+                </button>
+
+                <div
+                  id="sale-menu-a"
+                  class="hidden absolute right-0 left-0 top-full mt-1.5 z-40 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-slate-700 shadow-2xl overflow-hidden"
+                >
+                  <div class="p-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60">
+                    <div class="relative">
+                      <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 pointer-events-none">
+                        <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                      </span>
+                      <input
+                        id="sale-search-a"
+                        type="text"
+                        autocomplete="off"
+                        oninput="window.renderSaleDropdownOptions('a')"
+                        placeholder="گەڕان بەدوای ئایتم..."
+                        class="w-full pr-8 pl-7 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-white outline-none focus:border-rose-500"
+                      />
+                      <button
+                        type="button"
+                        id="sale-search-clear-a"
+                        onclick="window.clearSaleSearch('a')"
+                        class="hidden absolute inset-y-0 left-0 flex items-center pl-2.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      >
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div id="sale-options-a" class="max-h-56 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70"></div>
+                </div>
               </div>
 
               <div>
@@ -1230,6 +1270,7 @@
               <span class="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 mt-1">بەرامبەر بە</span>
             </div>
 
+            <!-- RECEIVED ITEM (BOX B) WITH SEARCHABLE DROPDOWN -->
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/25 space-y-3.5">
               <div class="flex items-center justify-between">
                 <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
@@ -1239,8 +1280,48 @@
                 <span id="sale-b-stock-badge" class="px-2 py-0.5 rounded-lg bg-white/80 dark:bg-slate-900/80 text-[11px] font-bold text-slate-600 dark:text-slate-300 tabular-nums">مەغزەن: 0</span>
               </div>
 
-              <div>
-                <select id="sale-item-b" required onchange="window.updateSalePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-500/30 text-sm font-bold text-slate-800 dark:text-white outline-none focus:border-emerald-500"></select>
+              <!-- Searchable Custom Dropdown B -->
+              <div class="relative" id="sale-dropdown-b">
+                <input type="hidden" id="sale-item-b" />
+                <button
+                  type="button"
+                  id="sale-trigger-b"
+                  onclick="window.toggleSaleDropdown('b')"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-500/30 text-sm font-bold text-slate-800 dark:text-white flex items-center justify-between gap-2 outline-none focus:border-emerald-500 transition cursor-pointer"
+                >
+                  <span id="sale-trigger-label-b" class="truncate">هەڵبژاردنی ئایتم...</span>
+                  <i data-lucide="chevrons-up-down" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                </button>
+
+                <div
+                  id="sale-menu-b"
+                  class="hidden absolute right-0 left-0 top-full mt-1.5 z-40 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 shadow-2xl overflow-hidden"
+                >
+                  <div class="p-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60">
+                    <div class="relative">
+                      <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 pointer-events-none">
+                        <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                      </span>
+                      <input
+                        id="sale-search-b"
+                        type="text"
+                        autocomplete="off"
+                        oninput="window.renderSaleDropdownOptions('b')"
+                        placeholder="گەڕان بەدوای ئایتم..."
+                        class="w-full pr-8 pl-7 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-white outline-none focus:border-emerald-500"
+                      />
+                      <button
+                        type="button"
+                        id="sale-search-clear-b"
+                        onclick="window.clearSaleSearch('b')"
+                        class="hidden absolute inset-y-0 left-0 flex items-center pl-2.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      >
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div id="sale-options-b" class="max-h-56 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70"></div>
+                </div>
               </div>
 
               <div>
@@ -1538,6 +1619,54 @@
     const pubDoc = (name, id) => doc(db, 'artifacts', appId, 'public', 'data', name, id);
 
     // ---------------------------------------------------------
+    // Kurdish Alphabetical Sorting Engine
+    // ---------------------------------------------------------
+    const KURDISH_ORDER_LIST = [
+      'ئ', 'ا', 'ب', 'پ', 'ت', 'ج', 'چ', 'ح', 'خ', 'د',
+      'ر', 'ڕ', 'ز', 'ژ', 'س', 'ش', 'ع', 'غ', 'ف', 'ڤ',
+      'ق', 'ک', 'گ', 'ل', 'ڵ', 'م', 'ن', 'و', 'ۆ', 'ه',
+      'ە', 'ی', 'ێ'
+    ];
+    const KURDISH_CHAR_RANK = new Map();
+    KURDISH_ORDER_LIST.forEach((ch, idx) => KURDISH_CHAR_RANK.set(ch, idx));
+
+    function normalizeKurdishChar(ch) {
+      if (ch === 'ك') return 'ک';
+      if (ch === 'ي' || ch === 'ى') return 'ی';
+      if (ch === 'ھ') return 'ه';
+      if (ch === 'أ' || ch === 'إ' || ch === 'آ') return 'ا';
+      if (ch === 'ؤ') return 'و';
+      return ch;
+    }
+
+    function compareKurdish(a, b) {
+      const s1 = String(a || '').trim().toLowerCase();
+      const s2 = String(b || '').trim().toLowerCase();
+      const len = Math.min(s1.length, s2.length);
+
+      for (let i = 0; i < len; i++) {
+        const c1 = normalizeKurdishChar(s1[i]);
+        const c2 = normalizeKurdishChar(s2[i]);
+        if (c1 === c2) continue;
+
+        const r1 = KURDISH_CHAR_RANK.has(c1) ? KURDISH_CHAR_RANK.get(c1) : -1;
+        const r2 = KURDISH_CHAR_RANK.has(c2) ? KURDISH_CHAR_RANK.get(c2) : -1;
+
+        if (r1 !== -1 && r2 !== -1) {
+          return r1 - r2;
+        }
+        if (r1 !== -1 && r2 === -1) return -1;
+        if (r1 === -1 && r2 !== -1) return 1;
+        return c1.localeCompare(c2);
+      }
+      return s1.length - s2.length;
+    }
+
+    function getSortedItemsKurdish() {
+      return [...state.items].sort((a, b) => compareKurdish(a.name, b.name));
+    }
+
+    // ---------------------------------------------------------
     // Utility Helpers
     // ---------------------------------------------------------
     function normalizeDigits(str) {
@@ -1741,7 +1870,7 @@
 
       onSnapshot(pubCol('items'), (snap) => {
         state.items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+          .sort((a, b) => compareKurdish(a.name, b.name));
         saveLocalCache();
         if (readyCount < 4) markReady();
         renderActiveView();
@@ -1971,7 +2100,7 @@
 
     window.renderInventory = () => {
       const q = (document.getElementById('inv-search-input')?.value || '').trim().toLowerCase();
-      const filtered = state.items.filter(i => (i.name || '').toLowerCase().includes(q) || (i.unit || '').toLowerCase().includes(q));
+      const filtered = getSortedItemsKurdish().filter(i => (i.name || '').toLowerCase().includes(q) || (i.unit || '').toLowerCase().includes(q));
       const grid = document.getElementById('inv-items-grid');
 
       if (!filtered.length) {
@@ -2177,17 +2306,18 @@
     // MANAGER: Sales Reports, WhatsApp & CSV
     // ---------------------------------------------------------
     function populateReportFilters() {
+      const sortedItems = getSortedItemsKurdish();
       const itemSel = document.getElementById('rep-item-filter');
       const prevItem = itemSel.value;
       itemSel.innerHTML = `<option value="all">هەموو ئایتمەکان</option>` +
-        state.items.map(i => `<option value="${i.id}">${escapeHtml(i.name)}</option>`).join('');
+        sortedItems.map(i => `<option value="${i.id}">${escapeHtml(i.name)}</option>`).join('');
       if ([...itemSel.options].some(o => o.value === prevItem)) itemSel.value = prevItem;
 
       const invItemSel = document.getElementById('inv-rep-item-filter');
       if (invItemSel) {
         const prevInvItem = invItemSel.value;
         invItemSel.innerHTML = `<option value="all">هەموو ئایتمەکانی مەغزەن</option>` +
-          state.items.map(i => `<option value="${i.id}">${escapeHtml(i.name)}</option>`).join('');
+          sortedItems.map(i => `<option value="${i.id}">${escapeHtml(i.name)}</option>`).join('');
         if ([...invItemSel.options].some(o => o.value === prevInvItem)) invItemSel.value = prevInvItem;
       }
 
@@ -2324,7 +2454,7 @@
       }
 
       if (includeStock) {
-        const stockItems = selectedItem ? [selectedItem] : state.items;
+        const stockItems = selectedItem ? [selectedItem] : getSortedItemsKurdish();
         if (stockItems.length > 0) {
           lines.push(
             '',
@@ -2459,7 +2589,7 @@
       const itemFilter = document.getElementById('inv-rep-item-filter')?.value || 'all';
       const statusFilter = document.getElementById('inv-rep-status-filter')?.value || 'all';
 
-      const rows = state.items.map(item => {
+      const rows = getSortedItemsKurdish().map(item => {
         const qty = Number(item.quantity) || 0;
         let totalOut = 0;
         let totalIn = 0;
@@ -2953,26 +3083,149 @@
     };
 
     // ---------------------------------------------------------
-    // STAFF: POS / Exchange Sale & Read-Only Inventory
+    // STAFF: Searchable Kurdish-Sorted Dropdowns & POS UI
     // ---------------------------------------------------------
+    window.toggleSaleDropdown = (side) => {
+      const other = side === 'a' ? 'b' : 'a';
+      const otherMenu = document.getElementById(`sale-menu-${other}`);
+      if (otherMenu) otherMenu.classList.add('hidden');
+
+      const menu = document.getElementById(`sale-menu-${side}`);
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        window.renderSaleDropdownOptions(side);
+        lucide.createIcons({ nodes: [menu] });
+        const searchInp = document.getElementById(`sale-search-${side}`);
+        if (searchInp) setTimeout(() => searchInp.focus(), 30);
+      } else {
+        menu.classList.add('hidden');
+      }
+    };
+
+    window.clearSaleSearch = (side) => {
+      const searchInp = document.getElementById(`sale-search-${side}`);
+      if (searchInp) {
+        searchInp.value = '';
+        window.renderSaleDropdownOptions(side);
+        searchInp.focus();
+      }
+    };
+
+    window.renderSaleDropdownOptions = (side) => {
+      const listEl = document.getElementById(`sale-options-${side}`);
+      const searchInp = document.getElementById(`sale-search-${side}`);
+      const clearBtn = document.getElementById(`sale-search-clear-${side}`);
+      const hiddenInp = document.getElementById(`sale-item-${side}`);
+      if (!listEl || !hiddenInp) return;
+
+      const rawQ = (searchInp?.value || '').trim();
+      if (clearBtn) clearBtn.classList.toggle('hidden', rawQ.length === 0);
+
+      const q = rawQ.toLowerCase();
+      const sorted = getSortedItemsKurdish();
+      const matches = sorted.filter(i =>
+        (i.name || '').toLowerCase().includes(q) ||
+        (i.unit || '').toLowerCase().includes(q)
+      );
+
+      if (!matches.length) {
+        listEl.innerHTML = `<div class="px-3.5 py-5 text-center text-xs text-slate-400">هیچ ئایتمێک بەم ناوە نەدۆزرایەوە.</div>`;
+        return;
+      }
+
+      const selectedId = hiddenInp.value;
+      const activeBg = side === 'a'
+        ? 'bg-rose-50/90 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300'
+        : 'bg-emerald-50/90 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+
+      listEl.innerHTML = matches.map(i => {
+        const isSelected = i.id === selectedId;
+        return `
+          <button
+            type="button"
+            onclick="window.selectSaleOption('${side}', '${i.id}')"
+            class="w-full px-3.5 py-2.5 text-right flex items-center justify-between gap-2 transition cursor-pointer ${isSelected ? activeBg : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'}"
+          >
+            <div class="min-w-0 flex items-center gap-2">
+              <span class="font-bold text-xs sm:text-sm truncate">${escapeHtml(i.name)}</span>
+              ${i.unit ? `<span class="text-[11px] text-slate-400 shrink-0">(${escapeHtml(i.unit)})</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 tabular-nums" dir="ltr">${formatNum(i.quantity)}</span>
+              ${isSelected ? `<i data-lucide="check" class="w-3.5 h-3.5 shrink-0"></i>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons({ nodes: [listEl] });
+    };
+
+    window.selectSaleOption = (side, itemId) => {
+      const hiddenInp = document.getElementById(`sale-item-${side}`);
+      const labelEl = document.getElementById(`sale-trigger-label-${side}`);
+      const menuEl = document.getElementById(`sale-menu-${side}`);
+      const searchInp = document.getElementById(`sale-search-${side}`);
+
+      const item = state.items.find(i => i.id === itemId);
+      if (hiddenInp) hiddenInp.value = item ? item.id : '';
+      if (labelEl) labelEl.textContent = item ? item.name : 'هەڵبژاردنی ئایتم...';
+      if (menuEl) menuEl.classList.add('hidden');
+      if (searchInp) searchInp.value = '';
+
+      window.updateSalePreview();
+    };
+
+    document.addEventListener('click', (e) => {
+      ['a', 'b'].forEach(side => {
+        const wrapper = document.getElementById(`sale-dropdown-${side}`);
+        const menu = document.getElementById(`sale-menu-${side}`);
+        if (wrapper && menu && !menu.classList.contains('hidden') && !wrapper.contains(e.target)) {
+          menu.classList.add('hidden');
+        }
+      });
+    });
+
     function renderStaffView() {
-      const selA = document.getElementById('sale-item-a');
-      const selB = document.getElementById('sale-item-b');
-      const prevA = selA.value;
-      const prevB = selB.value;
+      const sortedItems = getSortedItemsKurdish();
+      const inpA = document.getElementById('sale-item-a');
+      const inpB = document.getElementById('sale-item-b');
+      const prevA = inpA.value;
+      const prevB = inpB.value;
 
-      const optionsHtml = state.items.map(i => `<option value="${i.id}">${escapeHtml(i.name)}</option>`).join('');
-      selA.innerHTML = optionsHtml;
-      selB.innerHTML = optionsHtml;
+      if (sortedItems.length > 0) {
+        const validA = sortedItems.some(i => i.id === prevA)
+          ? prevA
+          : (sortedItems.length >= 2 ? sortedItems[1].id : sortedItems[0].id);
+        const validB = sortedItems.some(i => i.id === prevB)
+          ? prevB
+          : sortedItems[0].id;
 
-      if (state.items.length >= 2) {
-        selA.value = state.items.some(i => i.id === prevA) ? prevA : state.items[1].id;
-        selB.value = state.items.some(i => i.id === prevB) ? prevB : state.items[0].id;
+        inpA.value = validA;
+        inpB.value = validB;
+
+        const itemA = sortedItems.find(i => i.id === validA);
+        const itemB = sortedItems.find(i => i.id === validB);
+        document.getElementById('sale-trigger-label-a').textContent = itemA ? itemA.name : 'هەڵبژاردنی ئایتم...';
+        document.getElementById('sale-trigger-label-b').textContent = itemB ? itemB.name : 'هەڵبژاردنی ئایتم...';
+      } else {
+        inpA.value = '';
+        inpB.value = '';
+        document.getElementById('sale-trigger-label-a').textContent = 'هیچ ئایتمێک نییە';
+        document.getElementById('sale-trigger-label-b').textContent = 'هیچ ئایتمێک نییە';
+      }
+
+      if (!document.getElementById('sale-menu-a').classList.contains('hidden')) {
+        window.renderSaleDropdownOptions('a');
+      }
+      if (!document.getElementById('sale-menu-b').classList.contains('hidden')) {
+        window.renderSaleDropdownOptions('b');
       }
       window.updateSalePreview();
 
       const invGrid = document.getElementById('staff-inventory-grid');
-      invGrid.innerHTML = state.items.map(i => `
+      invGrid.innerHTML = sortedItems.map(i => `
         <div class="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
           <div class="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">${escapeHtml(i.name)}</div>
           <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-1.5 tabular-nums">${formatNum(i.quantity)}</div>
@@ -3036,6 +3289,10 @@
       const qtyB = Number(document.getElementById('sale-qty-b').value);
       const note = document.getElementById('sale-note').value.trim();
 
+      if (!idA || !idB) {
+        showToast('تکایە هەردوو ئایتمەکە دیاری بکە.', 'error');
+        return;
+      }
       if (idA === idB) {
         showToast('کاڵای فرۆشراو و کاڵای بەرامبەر ناتوانن هەمان ئایتم بن!', 'error');
         return;
