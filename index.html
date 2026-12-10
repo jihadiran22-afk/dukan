@@ -132,7 +132,7 @@
     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center shadow-lg shadow-indigo-500/30 mb-4">
       <i data-lucide="layers" class="w-7 h-7 text-white animate-pulse"></i>
     </div>
-    <p class="text-sm font-semibold text-slate-300 tracking-wide">پەیوەستبوون بە داتابەیس...</p>
+    <p class="text-sm font-semibold text-slate-300 tracking-wide">پەیوەستبوون بە داتابەیسی ئۆنڵاین...</p>
   </div>
 
   <!-- ========================================================= -->
@@ -303,7 +303,7 @@
       <!-- Live Sync Badge & User Footer -->
       <div class="p-4 border-t border-slate-800/80 space-y-3">
         <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/60 border border-slate-700/50 text-[11px] font-medium text-emerald-300">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot shrink-0"></span>
+          <span class="mgr-sync-dot w-2 h-2 rounded-full bg-emerald-400 pulse-dot shrink-0"></span>
           <span class="mgr-sync-label truncate">پەیوەستە بە داتابەیسی ئۆنڵاین</span>
         </div>
 
@@ -365,7 +365,11 @@
             <span>پاشەکەوتی جیمەیڵ</span>
           </button>
         </nav>
-        <div class="p-4 border-t border-slate-800">
+        <div class="p-4 border-t border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/60 border border-slate-700/50 text-[11px] font-medium text-emerald-300">
+            <span class="mgr-sync-dot w-2 h-2 rounded-full bg-emerald-400 pulse-dot shrink-0"></span>
+            <span class="mgr-sync-label truncate">پەیوەستە بە داتابەیسی ئۆنڵاین</span>
+          </div>
           <button type="button" onclick="window.logout()" class="w-full py-2.5 px-4 rounded-xl bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 font-bold text-xs flex items-center justify-center gap-2 transition">
             <i data-lucide="log-out" class="w-4 h-4"></i>
             <span>چوونەدەرەوە</span>
@@ -977,9 +981,9 @@
           <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
             <span id="staff-header-name" class="font-bold text-indigo-600 dark:text-indigo-400">شاگرد</span>
             <span>•</span>
-            <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
-              ئۆنڵاین
+            <span id="staff-sync-badge" class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+              <span id="staff-sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
+              <span id="staff-sync-text">پەیوەستە بە داتابەیسی ئۆنڵاین</span>
             </span>
           </div>
         </div>
@@ -1350,8 +1354,23 @@
       onSnapshot, getDocs
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Optional: Paste your own Firebase Web App config object here when self-hosting
-    const CUSTOM_FIREBASE_CONFIG = null;
+    // Default live Firebase configuration for dukan-c9943 (used when __firebase_config is undefined)
+    const defaultFirebaseConfig = {
+      apiKey: "AIzaSyCjlq1UfYB7aEzm48fFcK07cM3t1741wjM",
+      authDomain: "dukan-c9943.firebaseapp.com",
+      projectId: "dukan-c9943",
+      storageBucket: "dukan-c9943.firebasestorage.app",
+      messagingSenderId: "668061986243",
+      appId: "1:668061986243:web:d81132ff69cad3ca72a176",
+      measurementId: "G-4G5Z4DRX0M"
+    };
+
+    const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+      ? (typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config)
+      : defaultFirebaseConfig;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'dukan-c9943';
+    const LOCAL_STORAGE_KEY = 'kurdish_inventory_pos_v1';
 
     // ---------------------------------------------------------
     // Global State
@@ -1376,15 +1395,13 @@
     let db = null;
     let auth = null;
     let authUser = null;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'kurdish-inventory-app';
-    const LOCAL_STORAGE_KEY = 'kurdish_inventory_pos_v1';
 
     // Strict Firestore Public Paths
     const pubCol = (name) => collection(db, 'artifacts', appId, 'public', 'data', name);
     const pubDoc = (name, id) => doc(db, 'artifacts', appId, 'public', 'data', name, id);
 
     // ---------------------------------------------------------
-    // LocalStorage Fallback Persistence (for standalone testing)
+    // Emergency Offline LocalStorage Fallback (only if Firebase errors)
     // ---------------------------------------------------------
     function saveLocalFallback() {
       if (!state.useMemoryFallback) return;
@@ -1548,9 +1565,24 @@
 
       const itemsSnap = await getDocs(pubCol('items'));
       if (itemsSnap.empty) {
-        await setDoc(pubDoc('items', 'item_iqd'), { name: 'دینار (نەقد)', unit: 'د.ع', quantity: 5000000, createdAt: new Date().toISOString() });
-        await setDoc(pubDoc('items', 'item_a'), { name: 'کاڵای A', unit: 'دانە', quantity: 120, createdAt: new Date().toISOString() });
-        await setDoc(pubDoc('items', 'item_b'), { name: 'کاڵای B', unit: 'دانە', quantity: 85, createdAt: new Date().toISOString() });
+        await setDoc(pubDoc('items', 'item_iqd'), {
+          name: 'دینار (نەقد)',
+          unit: 'د.ع',
+          quantity: 5000000,
+          createdAt: new Date().toISOString()
+        });
+        await setDoc(pubDoc('items', 'item_a'), {
+          name: 'کاڵای A',
+          unit: 'دانە',
+          quantity: 120,
+          createdAt: new Date().toISOString()
+        });
+        await setDoc(pubDoc('items', 'item_b'), {
+          name: 'کاڵای B',
+          unit: 'دانە',
+          quantity: 85,
+          createdAt: new Date().toISOString()
+        });
       }
     }
 
@@ -1633,19 +1665,51 @@
       }, (err) => console.error('Settings listener error:', err));
     }
 
+    function updateSyncIndicators() {
+      const isOnline = !state.useMemoryFallback;
+      const statusText = isOnline
+        ? 'پەیوەستە بە داتابەیسی ئۆنڵاین'
+        : 'دۆخی ئۆفلاین (پاشەکەوتی ناوخۆیی)';
+
+      const loginText = document.getElementById('login-sync-text');
+      const loginDot = document.getElementById('login-sync-dot');
+      if (loginText) loginText.textContent = statusText;
+      if (loginDot) {
+        loginDot.classList.toggle('bg-emerald-400', isOnline);
+        loginDot.classList.toggle('bg-amber-400', !isOnline);
+      }
+
+      document.querySelectorAll('.mgr-sync-label').forEach(el => {
+        el.textContent = statusText;
+      });
+      document.querySelectorAll('.mgr-sync-dot').forEach(dot => {
+        dot.classList.toggle('bg-emerald-400', isOnline);
+        dot.classList.toggle('bg-amber-400', !isOnline);
+      });
+
+      const staffText = document.getElementById('staff-sync-text');
+      const staffDot = document.getElementById('staff-sync-dot');
+      const staffBadge = document.getElementById('staff-sync-badge');
+      if (staffText) staffText.textContent = statusText;
+      if (staffDot) {
+        staffDot.classList.toggle('bg-emerald-500', isOnline);
+        staffDot.classList.toggle('bg-amber-500', !isOnline);
+      }
+      if (staffBadge) {
+        staffBadge.classList.toggle('text-emerald-600', isOnline);
+        staffBadge.classList.toggle('dark:text-emerald-400', isOnline);
+        staffBadge.classList.toggle('text-amber-600', !isOnline);
+        staffBadge.classList.toggle('dark:text-amber-400', !isOnline);
+      }
+    }
+
     function finishLoading() {
       const loader = document.getElementById('loading-screen');
       if (loader) {
         loader.style.opacity = '0';
         setTimeout(() => loader.classList.add('hidden'), 300);
       }
-      if (state.useMemoryFallback) {
-        const loginText = document.getElementById('login-sync-text');
-        if (loginText) loginText.textContent = 'پاشەکەوتی ناوخۆیی مۆبایل چالاکە (تاقیکردنەوە)';
-        document.querySelectorAll('.mgr-sync-label').forEach(el => {
-          el.textContent = 'پاشەکەوتی ناوخۆیی (بێ Firebase)';
-        });
-      }
+      updateSyncIndicators();
       updateDefaultCredsVisibility();
       if (!state.currentUser) {
         document.getElementById('login-view').classList.remove('hidden');
@@ -2810,32 +2874,22 @@
       }
 
       try {
-        const rawConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
-          ? (typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config)
-          : CUSTOM_FIREBASE_CONFIG;
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
 
-        if (rawConfig && rawConfig.apiKey) {
-          const app = initializeApp(rawConfig);
-          auth = getAuth(app);
-          db = getFirestore(app);
-
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            const cred = await signInWithCustomToken(auth, __initial_auth_token);
-            authUser = cred.user;
-          } else {
-            const cred = await signInAnonymously(auth);
-            authUser = cred.user;
-          }
-
-          await seedIfEmptyFirestore();
-          attachFirestoreListeners();
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          authUser = cred.user;
         } else {
-          state.useMemoryFallback = true;
-          seedMemoryFallback();
-          finishLoading();
+          const cred = await signInAnonymously(auth);
+          authUser = cred.user;
         }
+
+        await seedIfEmptyFirestore();
+        attachFirestoreListeners();
       } catch (err) {
-        console.error('Firebase init failed, switching to local fallback:', err);
+        console.error('Firebase init failed, switching to offline localStorage fallback:', err);
         state.useMemoryFallback = true;
         seedMemoryFallback();
         finishLoading();
