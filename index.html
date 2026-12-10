@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ckb" dir="rtl" class="light">
 <head>
@@ -59,7 +58,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Smooth custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -75,7 +73,6 @@
       background: rgba(100, 116, 139, 0.6);
     }
 
-    /* Login abstract background */
     .login-bg {
       background-color: #0B1120;
       background-image:
@@ -84,7 +81,6 @@
         radial-gradient(at 50% 50%, rgba(30, 41, 59, 0.6) 0px, transparent 70%);
     }
 
-    /* Subtle animations */
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -101,7 +97,6 @@
       animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
 
-    /* Clean Print Styles for Reports */
     @media print {
       body {
         background: #FFFFFF !important;
@@ -145,7 +140,6 @@
   <!-- ========================================================= -->
   <section id="login-view" class="hidden min-h-screen login-bg flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-md animate-fade-up">
-      <!-- Brand Header -->
       <div class="text-center mb-7">
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 shadow-xl shadow-indigo-600/30 ring-4 ring-white/10 mb-4">
           <i data-lucide="boxes" class="w-8 h-8 text-white"></i>
@@ -154,7 +148,6 @@
         <p class="text-sm text-slate-400 mt-1.5">چوونەژوورەوە بۆ هەژماری مودیر یان شاگرد</p>
       </div>
 
-      <!-- Elevated Login Card -->
       <div class="bg-white/95 dark:bg-[#111827]/95 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/20 dark:border-slate-800">
         <form id="login-form" class="space-y-5">
           <div>
@@ -210,7 +203,6 @@
           </button>
         </form>
 
-        <!-- Discreet Forgot Admin Password Trigger -->
         <div class="mt-4 text-center">
           <button
             type="button"
@@ -222,7 +214,6 @@
           </button>
         </div>
 
-        <!-- Default Quick-Test Credentials Box (auto-hides once manager changes default credentials) -->
         <div id="default-creds-box" class="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800">
           <div class="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-3">
             <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500"></i>
@@ -249,7 +240,6 @@
         </div>
       </div>
 
-      <!-- Online Sync Status Pill -->
       <div class="mt-5 flex justify-center">
         <div id="login-sync-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-xs text-slate-300 backdrop-blur-md">
           <span id="login-sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
@@ -265,7 +255,6 @@
   <div id="manager-view" class="hidden min-h-screen flex">
     <!-- Desktop Fixed Right-Hand RTL Sidebar -->
     <aside class="hidden lg:flex lg:flex-col w-[264px] fixed inset-y-0 right-0 z-40 bg-gradient-to-b from-[#0F172A] via-[#0F172A] to-[#131C35] text-slate-200 border-l border-slate-800/80 shadow-xl no-print">
-      <!-- Brand Logo -->
       <div class="px-5 py-5 flex items-center gap-3 border-b border-slate-800/80">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
           <i data-lucide="boxes" class="w-5 h-5 text-white"></i>
@@ -276,7 +265,6 @@
         </div>
       </div>
 
-      <!-- Navigation Links -->
       <nav class="flex-1 px-3.5 py-5 space-y-1.5 overflow-y-auto">
         <button type="button" data-nav="inventory" onclick="window.switchManagerTab('inventory')" class="mgr-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
           <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
@@ -300,10 +288,9 @@
         </button>
       </nav>
 
-      <!-- Live Sync Badge & User Footer -->
       <div class="p-4 border-t border-slate-800/80 space-y-3">
         <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/60 border border-slate-700/50 text-[11px] font-medium text-emerald-300">
-          <span class="mgr-sync-dot w-2 h-2 rounded-full bg-emerald-400 pulse-dot shrink-0"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot shrink-0"></span>
           <span class="mgr-sync-label truncate">پەیوەستە بە داتابەیسی ئۆنڵاین</span>
         </div>
 
@@ -365,11 +352,7 @@
             <span>پاشەکەوتی جیمەیڵ</span>
           </button>
         </nav>
-        <div class="p-4 border-t border-slate-800 space-y-2.5">
-          <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/60 border border-slate-700/50 text-[11px] font-medium text-emerald-300">
-            <span class="mgr-sync-dot w-2 h-2 rounded-full bg-emerald-400 pulse-dot shrink-0"></span>
-            <span class="mgr-sync-label truncate">پەیوەستە بە داتابەیسی ئۆنڵاین</span>
-          </div>
+        <div class="p-4 border-t border-slate-800">
           <button type="button" onclick="window.logout()" class="w-full py-2.5 px-4 rounded-xl bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 font-bold text-xs flex items-center justify-center gap-2 transition">
             <i data-lucide="log-out" class="w-4 h-4"></i>
             <span>چوونەدەرەوە</span>
@@ -380,7 +363,6 @@
 
     <!-- Main Manager Content Area -->
     <div class="flex-1 flex flex-col min-w-0 lg:mr-[264px] pb-20 lg:pb-8">
-      <!-- Top Header Bar -->
       <header class="sticky top-0 z-30 bg-white/85 dark:bg-[#111827]/85 backdrop-blur-md border-b border-[#E5E9F2] dark:border-slate-800 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 no-print">
         <div class="flex items-center gap-3 min-w-0">
           <button type="button" onclick="window.toggleMobileDrawer(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
@@ -392,13 +374,11 @@
         </div>
 
         <div class="flex items-center gap-2.5 sm:gap-3">
-          <!-- Today's Date Pill -->
           <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
             <i data-lucide="calendar" class="w-3.5 h-3.5 text-indigo-500"></i>
             <span id="header-today-date"></span>
           </div>
 
-          <!-- Theme Toggle Button -->
           <button
             type="button"
             onclick="window.toggleTheme()"
@@ -411,14 +391,12 @@
         </div>
       </header>
 
-      <!-- Manager Dynamic Tab Container -->
       <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
 
         <!-- =================================================== -->
         <!-- TAB 1: OVERVIEW & INVENTORY                         -->
         <!-- =================================================== -->
         <section id="mgr-tab-inventory" class="space-y-6 animate-fade-up">
-          <!-- 4 Sleek KPI Stat Cards -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
             <div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
               <div class="flex items-center justify-between mb-3">
@@ -461,7 +439,6 @@
             </div>
           </div>
 
-          <!-- Inventory Toolbar & Items Grid -->
           <div class="bg-white dark:bg-[#111827] rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm overflow-hidden">
             <div class="p-4 sm:p-5 border-b border-[#E5E9F2] dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="relative flex-1 max-w-md">
@@ -486,12 +463,9 @@
               </button>
             </div>
 
-            <div id="inv-items-grid" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-              <!-- Populated via JS -->
-            </div>
+            <div id="inv-items-grid" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
           </div>
 
-          <!-- Manual Stock Adjustment History -->
           <div class="bg-white dark:bg-[#111827] rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm overflow-hidden">
             <div class="px-5 py-4 border-b border-[#E5E9F2] dark:border-slate-800 flex items-center justify-between">
               <div class="flex items-center gap-2.5">
@@ -515,9 +489,7 @@
                     <th class="px-4 py-3">تێبینی</th>
                   </tr>
                 </thead>
-                <tbody id="adjustments-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
-                  <!-- Populated via JS -->
-                </tbody>
+                <tbody id="adjustments-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
               </table>
             </div>
           </div>
@@ -527,9 +499,7 @@
         <!-- TAB 2: SALES REPORTS & WHATSAPP                     -->
         <!-- =================================================== -->
         <section id="mgr-tab-reports" class="hidden space-y-6 animate-fade-up">
-          <!-- Filter Bar Card -->
           <div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm space-y-4 no-print">
-            <!-- Quick Date Presets -->
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold text-slate-500 dark:text-slate-400 ml-1">ماوەی خێرا:</span>
               <button type="button" onclick="window.setReportPreset('today')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-bold transition cursor-pointer">ئەمڕۆ</button>
@@ -596,7 +566,6 @@
                     placeholder="07701234567 یان 9647701234567"
                     class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-mono text-left outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
                   />
-                  <!-- Live formatted phone badge -->
                   <div id="rep-wa-preview-badge" class="mt-2 text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                     <i data-lucide="phone" class="w-3.5 h-3.5 text-slate-400"></i>
                     <span>ژمارەیەک بنووسە بۆ ناردنی ڕاستەوخۆ، یان بە بەتاڵی جێی بهێڵە بۆ هەڵبژاردنی کەس/گرووپ</span>
@@ -612,7 +581,6 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-2.5 lg:mt-6">
-                <!-- Button 1: Primary WhatsApp Web / Mobile Link -->
                 <a
                   id="waWebLink"
                   href="https://api.whatsapp.com/send?text="
@@ -623,7 +591,6 @@
                   <i data-lucide="message-circle" class="w-4 h-4"></i>
                   <span>ناردن بە واتساپ</span>
                 </a>
-                <!-- Button 2: Direct WhatsApp App Trigger -->
                 <a
                   id="waAppLink"
                   href="whatsapp://send?text="
@@ -633,7 +600,6 @@
                   <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
                   <span>کردنەوە لە ئەپی واتساپ</span>
                 </a>
-                <!-- Button 3: Choose Any Contact or Group -->
                 <a
                   id="waGroupLink"
                   href="https://api.whatsapp.com/send?text="
@@ -644,7 +610,6 @@
                   <i data-lucide="users" class="w-3.5 h-3.5"></i>
                   <span>ناردن بۆ گرووپ یان کەسێکی تر</span>
                 </a>
-                <!-- Button 4: Copy Report Text -->
                 <button
                   type="button"
                   onclick="window.copyReportText()"
@@ -653,7 +618,6 @@
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                   <span>کۆپیکردنی دەقی ڕاپۆرت</span>
                 </button>
-                <!-- Button 5: Native Mobile Share (Shown if navigator.share is supported) -->
                 <button
                   id="btn-native-share"
                   type="button"
@@ -682,8 +646,22 @@
               </div>
             </div>
 
+            <!-- Toggle to include/exclude current warehouse balance in WhatsApp report -->
+            <div class="pt-1">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input
+                  id="rep-wa-include-stock"
+                  type="checkbox"
+                  checked
+                  onchange="window.updateWhatsappUI()"
+                  class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300"
+                />
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">پیشاندانی بڕی ئێستای مەغزەن لە نامەی واتساپدا (کاتێک ئایتمێک دیاری دەکەیت تەنها هی ئەو ئایتمە پیشان دەدات)</span>
+              </label>
+            </div>
+
             <!-- Collapsible Live WhatsApp Message Preview -->
-            <details class="group rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+            <details open class="group rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
               <summary class="px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer flex items-center justify-between select-none hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition">
                 <span class="inline-flex items-center gap-2">
                   <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
@@ -696,7 +674,7 @@
               </div>
             </details>
 
-            <!-- Copyable Generated WhatsApp Link Box & Iframe Sandbox Note -->
+            <!-- Copyable Generated WhatsApp Link Box -->
             <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <input
@@ -715,25 +693,14 @@
                   <span>کۆپیکردنی لینک</span>
                 </button>
               </div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed flex items-start gap-1.5">
-                <i data-lucide="info" class="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-0.5"></i>
-                <span>ئەگەر سایتەکەت لەناو پەنجەرەی تاقیکردنەوە (Preview) کردۆتەوە، لەوانەیە براوزەر ڕێگە بە کردنەوەی ڕاستەوخۆی واتساپ نەدات؛ دەتوانیت دوگمەی (کردنەوە لە ئەپی واتساپ) یان (کۆپیکردنی دەقی ڕاپۆرت) بەکاربهێنیت، یان سایتەکە لە تابێکی سەربەخۆدا بکەیتەوە.</span>
-              </p>
             </div>
           </div>
 
           <!-- Filtered Sales Table Card -->
           <div class="print-card bg-white dark:bg-[#111827] rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-[#E5E9F2] dark:border-slate-800 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center no-print">
-                  <i data-lucide="receipt" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">تۆماری فرۆشەکان</h3>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400">لیستی مامەڵە فلتەرکراوەکان بەپێی بەروار، ئایتم و شاگرد</p>
-                </div>
-              </div>
+            <div class="px-5 py-4 border-b border-[#E5E9F2] dark:border-slate-800 flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">تۆماری فرۆشەکان</h3>
+              <span id="rep-table-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold tabular-nums">0 مامەڵە</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-right text-sm">
@@ -746,9 +713,7 @@
                     <th class="px-4 py-3">تێبینی</th>
                   </tr>
                 </thead>
-                <tbody id="rep-sales-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
-                  <!-- Populated via JS -->
-                </tbody>
+                <tbody id="rep-sales-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
               </table>
             </div>
           </div>
@@ -785,9 +750,7 @@
                     <th class="px-5 py-3.5">کردارەکان</th>
                   </tr>
                 </thead>
-                <tbody id="staff-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
-                  <!-- Populated via JS -->
-                </tbody>
+                <tbody id="staff-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
               </table>
             </div>
           </div>
@@ -834,7 +797,6 @@
                 </div>
               </div>
 
-              <!-- Secret Recovery Code Setting -->
               <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">کۆدی گەڕاندنەوە (Recovery Code)</label>
                 <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">ئەم کۆدە نهێنییە تەنها لای خۆت هەڵبگرە (بنەڕەتی: <span class="font-mono font-bold" dir="ltr">9999</span>)؛ لە کاتی لەبیرچوونی وشەی نهێنیدا پێی دەگەڕێیتەوە ژوورەوە.</p>
@@ -893,7 +855,6 @@
             </form>
           </div>
 
-          <!-- Setup Instructions & Code.gs Viewer -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="bg-white dark:bg-[#111827] rounded-2xl p-5 sm:p-6 border border-[#E5E9F2] dark:border-slate-800 shadow-sm space-y-3">
               <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -970,7 +931,6 @@
   <!-- VIEW 3: STAFF DASHBOARD (POS / EXCHANGE UI)               -->
   <!-- ========================================================= -->
   <div id="staff-view" class="hidden min-h-screen flex flex-col">
-    <!-- Staff Top Bar -->
     <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#111827]/90 backdrop-blur-md border-b border-[#E5E9F2] dark:border-slate-800 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/20 shrink-0">
@@ -981,9 +941,9 @@
           <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
             <span id="staff-header-name" class="font-bold text-indigo-600 dark:text-indigo-400">شاگرد</span>
             <span>•</span>
-            <span id="staff-sync-badge" class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-              <span id="staff-sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
-              <span id="staff-sync-text">پەیوەستە بە داتابەیسی ئۆنڵاین</span>
+            <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
+              ئۆنڵاین
             </span>
           </div>
         </div>
@@ -1002,7 +962,6 @@
     </header>
 
     <main class="flex-1 p-4 sm:p-6 max-w-5xl w-full mx-auto space-y-6 animate-fade-up">
-      <!-- Subtle Security Lock Notice -->
       <div class="flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-400">
         <div class="flex items-center gap-2">
           <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
@@ -1010,7 +969,6 @@
         </div>
       </div>
 
-      <!-- Exchange Sale Card -->
       <div class="bg-white dark:bg-[#111827] rounded-3xl p-5 sm:p-7 border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
         <div class="flex items-center justify-between mb-5">
           <div>
@@ -1021,7 +979,6 @@
 
         <form id="staff-sale-form" class="space-y-5">
           <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 items-center">
-            <!-- Right Card: Outgoing / Sold (Rose tint) -->
             <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-500/10 border border-rose-200/80 dark:border-rose-500/25 space-y-3.5">
               <div class="flex items-center justify-between">
                 <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-700 dark:text-rose-400">
@@ -1032,9 +989,7 @@
               </div>
 
               <div>
-                <select id="sale-item-a" required onchange="window.updateSalePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-500/30 text-sm font-bold text-slate-800 dark:text-white outline-none focus:border-rose-500">
-                  <!-- Populated via JS -->
-                </select>
+                <select id="sale-item-a" required onchange="window.updateSalePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-500/30 text-sm font-bold text-slate-800 dark:text-white outline-none focus:border-rose-500"></select>
               </div>
 
               <div>
@@ -1058,7 +1013,6 @@
               </div>
             </div>
 
-            <!-- Center Exchange Arrow -->
             <div class="flex flex-col items-center justify-center py-1">
               <div class="w-11 h-11 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-sm">
                 <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
@@ -1066,7 +1020,6 @@
               <span class="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 mt-1">بەرامبەر بە</span>
             </div>
 
-            <!-- Left Card: Incoming / Received (Emerald tint) -->
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/25 space-y-3.5">
               <div class="flex items-center justify-between">
                 <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
@@ -1077,9 +1030,7 @@
               </div>
 
               <div>
-                <select id="sale-item-b" required onchange="window.updateSalePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-500/30 text-sm font-bold text-slate-800 dark:text-white outline-none focus:border-emerald-500">
-                  <!-- Populated via JS -->
-                </select>
+                <select id="sale-item-b" required onchange="window.updateSalePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-500/30 text-sm font-bold text-slate-800 dark:text-white outline-none focus:border-emerald-500"></select>
               </div>
 
               <div>
@@ -1104,7 +1055,6 @@
             </div>
           </div>
 
-          <!-- Optional Note & Submit -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
             <input
               id="sale-note"
@@ -1123,7 +1073,6 @@
         </form>
       </div>
 
-      <!-- Current Inventory Read-Only Grid -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1132,12 +1081,9 @@
           </h3>
           <span class="text-[11px] font-semibold text-slate-400">نوێبوونەوەی ڕاستەوخۆ</span>
         </div>
-        <div id="staff-inventory-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
-          <!-- Populated via JS -->
-        </div>
+        <div id="staff-inventory-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
       </div>
 
-      <!-- My Sales History -->
       <div class="bg-white dark:bg-[#111827] rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-[#E5E9F2] dark:border-slate-800 flex items-center justify-between">
           <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">لیستی فرۆشەکانم</h3>
@@ -1153,9 +1099,7 @@
                 <th class="px-4 py-3">تێبینی</th>
               </tr>
             </thead>
-            <tbody id="staff-sales-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
-              <!-- Populated via JS -->
-            </tbody>
+            <tbody id="staff-sales-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
           </table>
         </div>
       </div>
@@ -1163,10 +1107,8 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODALS (ALL CUSTOM, NO BROWSER ALERT/CONFIRM)             -->
+  <!-- MODALS                                                    -->
   <!-- ========================================================= -->
-
-  <!-- Modal 1: Add / Edit Item -->
   <div id="modal-item" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white dark:bg-[#111827] rounded-3xl w-full max-w-md p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between mb-5">
@@ -1197,7 +1139,6 @@
     </div>
   </div>
 
-  <!-- Modal 2: Manual Stock Adjustment (Free / No Sale) -->
   <div id="modal-adjust" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white dark:bg-[#111827] rounded-3xl w-full max-w-md p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between mb-4">
@@ -1241,7 +1182,6 @@
     </div>
   </div>
 
-  <!-- Modal 3: Add Staff -->
   <div id="modal-add-staff" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white dark:bg-[#111827] rounded-3xl w-full max-w-md p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between mb-5">
@@ -1271,7 +1211,6 @@
     </div>
   </div>
 
-  <!-- Modal 4: Reset Staff Password -->
   <div id="modal-reset-pass" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white dark:bg-[#111827] rounded-3xl w-full max-w-sm p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between mb-4">
@@ -1297,7 +1236,6 @@
     </div>
   </div>
 
-  <!-- Modal 5: Custom Confirmation Modal -->
   <div id="modal-confirm" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white dark:bg-[#111827] rounded-3xl w-full max-w-sm p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-up text-center">
       <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-4">
@@ -1312,7 +1250,6 @@
     </div>
   </div>
 
-  <!-- Modal 6: Admin Password Recovery Modal (Requires Secret Recovery Code) -->
   <div id="modal-recovery" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white dark:bg-[#111827] rounded-3xl w-full max-w-sm p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between mb-4">
@@ -1354,8 +1291,7 @@
       onSnapshot, getDocs
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Default live Firebase configuration for dukan-c9943 (used when __firebase_config is undefined)
-    const defaultFirebaseConfig = {
+    const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCjlq1UfYB7aEzm48fFcK07cM3t1741wjM",
       authDomain: "dukan-c9943.firebaseapp.com",
       projectId: "dukan-c9943",
@@ -1365,16 +1301,6 @@
       measurementId: "G-4G5Z4DRX0M"
     };
 
-    const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
-      ? (typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config)
-      : defaultFirebaseConfig;
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'dukan-c9943';
-    const LOCAL_STORAGE_KEY = 'kurdish_inventory_pos_v1';
-
-    // ---------------------------------------------------------
-    // Global State
-    // ---------------------------------------------------------
     const state = {
       users: [],
       items: [],
@@ -1384,8 +1310,7 @@
         whatsappPhone: '',
         googleSheetUrl: '',
         autoSyncSheets: true,
-        recoveryCode: '9999',
-        adminReset_v1_done: false
+        recoveryCode: '9999'
       },
       currentUser: null,
       activeTab: 'inventory',
@@ -1395,47 +1320,11 @@
     let db = null;
     let auth = null;
     let authUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'kurdish-inventory-app';
+    const LOCAL_KEY = 'dukan_inventory_backup_v1';
 
-    // Strict Firestore Public Paths
     const pubCol = (name) => collection(db, 'artifacts', appId, 'public', 'data', name);
     const pubDoc = (name, id) => doc(db, 'artifacts', appId, 'public', 'data', name, id);
-
-    // ---------------------------------------------------------
-    // Emergency Offline LocalStorage Fallback (only if Firebase errors)
-    // ---------------------------------------------------------
-    function saveLocalFallback() {
-      if (!state.useMemoryFallback) return;
-      try {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
-          users: state.users,
-          items: state.items,
-          sales: state.sales,
-          adjustments: state.adjustments,
-          settings: state.settings
-        }));
-      } catch (e) {
-        console.warn('LocalStorage save failed:', e);
-      }
-    }
-
-    function loadLocalFallback() {
-      try {
-        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (!raw) return false;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.users) && parsed.users.length) {
-          state.users = parsed.users;
-          state.items = Array.isArray(parsed.items) ? parsed.items : [];
-          state.sales = Array.isArray(parsed.sales) ? parsed.sales : [];
-          state.adjustments = Array.isArray(parsed.adjustments) ? parsed.adjustments : [];
-          if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
-          return true;
-        }
-      } catch (e) {
-        console.warn('LocalStorage load failed:', e);
-      }
-      return false;
-    }
 
     // ---------------------------------------------------------
     // Utility Helpers
@@ -1472,8 +1361,7 @@
     }
 
     function todayISO() {
-      const d = new Date();
-      return d.toISOString().slice(0, 10);
+      return new Date().toISOString().slice(0, 10);
     }
 
     function formatDateTime(iso) {
@@ -1541,6 +1429,48 @@
       }
     }
 
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify({
+          users: state.users,
+          items: state.items,
+          sales: state.sales,
+          adjustments: state.adjustments,
+          settings: state.settings
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocalFallback() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.users) && parsed.users.length) {
+            state.users = parsed.users;
+            state.items = parsed.items || [];
+            state.sales = parsed.sales || [];
+            state.adjustments = parsed.adjustments || [];
+            state.settings = { ...state.settings, ...(parsed.settings || {}) };
+            return;
+          }
+        }
+      } catch (e) {}
+
+      state.users = [
+        { id: 'mgr_default', role: 'manager', username: 'admin', password: '1234', displayName: 'مودیر', active: true, createdAt: new Date().toISOString() },
+        { id: 'staff_default', role: 'staff', username: 'shagird1', password: '1111', displayName: 'شاگردی یەکەم', active: true, createdAt: new Date().toISOString() }
+      ];
+      state.items = [
+        { id: 'item_iqd', name: 'دینار (نەقد)', unit: 'د.ع', quantity: 5000000, createdAt: new Date().toISOString() },
+        { id: 'item_a', name: 'کاڵای A', unit: 'دانە', quantity: 120, createdAt: new Date().toISOString() },
+        { id: 'item_b', name: 'کاڵای B', unit: 'دانە', quantity: 85, createdAt: new Date().toISOString() }
+      ];
+      state.sales = [];
+      state.adjustments = [];
+      saveLocalCache();
+    }
+
     async function seedIfEmptyFirestore() {
       if (!authUser) return;
       const usersSnap = await getDocs(pubCol('users'));
@@ -1565,44 +1495,10 @@
 
       const itemsSnap = await getDocs(pubCol('items'));
       if (itemsSnap.empty) {
-        await setDoc(pubDoc('items', 'item_iqd'), {
-          name: 'دینار (نەقد)',
-          unit: 'د.ع',
-          quantity: 5000000,
-          createdAt: new Date().toISOString()
-        });
-        await setDoc(pubDoc('items', 'item_a'), {
-          name: 'کاڵای A',
-          unit: 'دانە',
-          quantity: 120,
-          createdAt: new Date().toISOString()
-        });
-        await setDoc(pubDoc('items', 'item_b'), {
-          name: 'کاڵای B',
-          unit: 'دانە',
-          quantity: 85,
-          createdAt: new Date().toISOString()
-        });
+        await setDoc(pubDoc('items', 'item_iqd'), { name: 'دینار (نەقد)', unit: 'د.ع', quantity: 5000000, createdAt: new Date().toISOString() });
+        await setDoc(pubDoc('items', 'item_a'), { name: 'کاڵای A', unit: 'دانە', quantity: 120, createdAt: new Date().toISOString() });
+        await setDoc(pubDoc('items', 'item_b'), { name: 'کاڵای B', unit: 'دانە', quantity: 85, createdAt: new Date().toISOString() });
       }
-    }
-
-    function seedMemoryFallback() {
-      if (loadLocalFallback()) {
-        syncSettingsInputs();
-        return;
-      }
-      state.users = [
-        { id: 'mgr_default', role: 'manager', username: 'admin', password: '1234', displayName: 'مودیر', active: true, createdAt: new Date().toISOString() },
-        { id: 'staff_default', role: 'staff', username: 'shagird1', password: '1111', displayName: 'شاگردی یەکەم', active: true, createdAt: new Date().toISOString() }
-      ];
-      state.items = [
-        { id: 'item_iqd', name: 'دینار (نەقد)', unit: 'د.ع', quantity: 5000000, createdAt: new Date().toISOString() },
-        { id: 'item_a', name: 'کاڵای A', unit: 'دانە', quantity: 120, createdAt: new Date().toISOString() },
-        { id: 'item_b', name: 'کاڵای B', unit: 'دانە', quantity: 85, createdAt: new Date().toISOString() }
-      ];
-      state.sales = [];
-      state.adjustments = [];
-      saveLocalFallback();
     }
 
     function attachFirestoreListeners() {
@@ -1612,10 +1508,10 @@
         if (readyCount >= 4) finishLoading();
       };
 
-      // 1. Users Listener (with real-time security enforcement)
       onSnapshot(pubCol('users'), (snap) => {
         state.users = snap.docs.map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+        saveLocalCache();
         updateDefaultCredsVisibility();
 
         if (state.currentUser) {
@@ -1632,75 +1528,37 @@
         renderActiveView();
       }, (err) => console.error('Users listener error:', err));
 
-      // 2. Items Listener
       onSnapshot(pubCol('items'), (snap) => {
         state.items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+        saveLocalCache();
         if (readyCount < 4) markReady();
         renderActiveView();
       }, (err) => console.error('Items listener error:', err));
 
-      // 3. Sales Listener
       onSnapshot(pubCol('sales'), (snap) => {
         state.sales = snap.docs.map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        saveLocalCache();
         if (readyCount < 4) markReady();
         renderActiveView();
       }, (err) => console.error('Sales listener error:', err));
 
-      // 4. Adjustments Listener
       onSnapshot(pubCol('adjustments'), (snap) => {
         state.adjustments = snap.docs.map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        saveLocalCache();
         if (readyCount < 4) markReady();
         renderActiveView();
       }, (err) => console.error('Adjustments listener error:', err));
 
-      // 5. Settings Listener
       onSnapshot(pubDoc('settings', 'config'), (snap) => {
         if (snap.exists()) {
           state.settings = { ...state.settings, ...snap.data() };
+          saveLocalCache();
           syncSettingsInputs();
         }
       }, (err) => console.error('Settings listener error:', err));
-    }
-
-    function updateSyncIndicators() {
-      const isOnline = !state.useMemoryFallback;
-      const statusText = isOnline
-        ? 'پەیوەستە بە داتابەیسی ئۆنڵاین'
-        : 'دۆخی ئۆفلاین (پاشەکەوتی ناوخۆیی)';
-
-      const loginText = document.getElementById('login-sync-text');
-      const loginDot = document.getElementById('login-sync-dot');
-      if (loginText) loginText.textContent = statusText;
-      if (loginDot) {
-        loginDot.classList.toggle('bg-emerald-400', isOnline);
-        loginDot.classList.toggle('bg-amber-400', !isOnline);
-      }
-
-      document.querySelectorAll('.mgr-sync-label').forEach(el => {
-        el.textContent = statusText;
-      });
-      document.querySelectorAll('.mgr-sync-dot').forEach(dot => {
-        dot.classList.toggle('bg-emerald-400', isOnline);
-        dot.classList.toggle('bg-amber-400', !isOnline);
-      });
-
-      const staffText = document.getElementById('staff-sync-text');
-      const staffDot = document.getElementById('staff-sync-dot');
-      const staffBadge = document.getElementById('staff-sync-badge');
-      if (staffText) staffText.textContent = statusText;
-      if (staffDot) {
-        staffDot.classList.toggle('bg-emerald-500', isOnline);
-        staffDot.classList.toggle('bg-amber-500', !isOnline);
-      }
-      if (staffBadge) {
-        staffBadge.classList.toggle('text-emerald-600', isOnline);
-        staffBadge.classList.toggle('dark:text-emerald-400', isOnline);
-        staffBadge.classList.toggle('text-amber-600', !isOnline);
-        staffBadge.classList.toggle('dark:text-amber-400', !isOnline);
-      }
     }
 
     function finishLoading() {
@@ -1709,7 +1567,6 @@
         loader.style.opacity = '0';
         setTimeout(() => loader.classList.add('hidden'), 300);
       }
-      updateSyncIndicators();
       updateDefaultCredsVisibility();
       if (!state.currentUser) {
         document.getElementById('login-view').classList.remove('hidden');
@@ -1839,7 +1696,6 @@
         document.getElementById(`mgr-tab-${t}`).classList.toggle('hidden', t !== tab);
       });
 
-      // Desktop & Drawer Sidebar Active Pill
       document.querySelectorAll('.mgr-nav-btn').forEach(btn => {
         const active = btn.dataset.nav === tab;
         if (active) {
@@ -1851,7 +1707,6 @@
         }
       });
 
-      // Mobile Bottom Nav Active State
       document.querySelectorAll('.mgr-mnav-btn').forEach(btn => {
         const active = btn.dataset.mnav === tab;
         btn.classList.toggle('text-indigo-600', active);
@@ -1954,7 +1809,7 @@
           if (state.useMemoryFallback) {
             const it = state.items.find(x => x.id === editId);
             if (it) { it.name = name; it.unit = unit; }
-            saveLocalFallback();
+            saveLocalCache();
           } else {
             if (!authUser) return;
             await updateDoc(pubDoc('items', editId), { name, unit });
@@ -1964,7 +1819,7 @@
           const payload = { name, unit, quantity: initQty, createdAt: new Date().toISOString() };
           if (state.useMemoryFallback) {
             state.items.push({ id: 'item_' + Date.now(), ...payload });
-            saveLocalFallback();
+            saveLocalCache();
           } else {
             if (!authUser) return;
             await addDoc(pubCol('items'), payload);
@@ -1986,7 +1841,7 @@
         try {
           if (state.useMemoryFallback) {
             state.items = state.items.filter(x => x.id !== id);
-            saveLocalFallback();
+            saveLocalCache();
             renderActiveView();
           } else {
             if (!authUser) return;
@@ -1999,7 +1854,6 @@
       });
     };
 
-    // Manual Adjustment
     window.openAdjustModal = (id) => {
       const item = state.items.find(x => x.id === id);
       if (!item) return;
@@ -2040,7 +1894,7 @@
         if (state.useMemoryFallback) {
           item.quantity = newQty;
           state.adjustments.unshift({ id: 'adj_' + Date.now(), ...adjRecord });
-          saveLocalFallback();
+          saveLocalCache();
           renderActiveView();
         } else {
           if (!authUser) return;
@@ -2155,31 +2009,30 @@
       document.getElementById('rep-sum-count').textContent = formatNum(filtered.length);
       document.getElementById('rep-sum-out').textContent = formatNum(totalOut);
       document.getElementById('rep-sum-in').textContent = formatNum(totalIn);
-      document.getElementById('rep-sum-net').textContent = (net > 0 ? '+' : '') + formatNum(net);
+      document.getElementById('rep-sum-net').textContent = `${net >= 0 ? '+' : ''}${formatNum(net)}`;
+      document.getElementById('rep-table-badge').textContent = `${formatNum(filtered.length)} مامەڵە`;
 
       const tbody = document.getElementById('rep-sales-tbody');
-      if (tbody) {
-        if (!filtered.length) {
-          tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-slate-400">هیچ فرۆشتنێک لەم ماوەیەدا نەدۆزرایەوە.</td></tr>`;
-        } else {
-          tbody.innerHTML = filtered.map(s => `
-            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-              <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap" dir="ltr">${formatDateTime(s.createdAt)}</td>
-              <td class="px-4 py-3 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">${escapeHtml(s.staffName || '-')}</td>
-              <td class="px-4 py-3">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 text-xs font-bold tabular-nums">
-                  ${escapeHtml(s.soldItemName)} <span dir="ltr">-${formatNum(s.soldQty)}</span>
-                </span>
-              </td>
-              <td class="px-4 py-3">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-xs font-bold tabular-nums">
-                  ${escapeHtml(s.receivedItemName)} <span dir="ltr">+${formatNum(s.receivedQty)}</span>
-                </span>
-              </td>
-              <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">${escapeHtml(s.note || '-')}</td>
-            </tr>
-          `).join('');
-        }
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-slate-400">هیچ فرۆشێک لەم ماوەیەدا نەدۆزرایەوە.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(s => `
+          <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+            <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap" dir="ltr">${formatDateTime(s.createdAt)}</td>
+            <td class="px-4 py-3 font-bold text-slate-800 dark:text-slate-200">${escapeHtml(s.staffName)}</td>
+            <td class="px-4 py-3">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 text-xs font-bold tabular-nums">
+                ${escapeHtml(s.soldItemName)} <span dir="ltr">-${formatNum(s.soldQty)}</span>
+              </span>
+            </td>
+            <td class="px-4 py-3">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-xs font-bold tabular-nums">
+                ${escapeHtml(s.receivedItemName)} <span dir="ltr">+${formatNum(s.receivedQty)}</span>
+              </span>
+            </td>
+            <td class="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">${escapeHtml(s.note || '-')}</td>
+          </tr>
+        `).join('');
       }
 
       window.updateWhatsappUI();
@@ -2187,27 +2040,32 @@
 
     function buildReportText() {
       const { filtered, from, to, itemId, staffId, totalOut, totalIn, net } = getFilteredReportData();
-      const itemObj = itemId !== 'all' ? state.items.find(i => i.id === itemId) : null;
-      const staffObj = staffId !== 'all' ? state.users.find(u => u.id === staffId) : null;
-
-      const dateRange = (from || to)
-        ? `${from || 'سەرەتا'} تا ${to || 'ئەمڕۆ'}`
-        : 'هەموو کاتەکان';
+      const selectedItem = itemId !== 'all' ? state.items.find(i => i.id === itemId) : null;
+      const selectedStaff = staffId !== 'all' ? state.users.find(u => u.id === staffId) : null;
+      const includeStock = document.getElementById('rep-wa-include-stock')?.checked !== false;
 
       const lines = [
-        `📊 *ڕاپۆرتی فرۆش و مەغزەن*`,
-        `📅 ماوە: ${dateRange}`,
-        `🏷️ ئایتم: ${itemObj ? itemObj.name : 'هەموو ئایتمەکان'}`,
-        `👤 شاگرد: ${staffObj ? (staffObj.displayName || staffObj.username) : 'هەموو شاگردەکان'}`,
-        ``,
-        `📈 *پوختەی فرۆشەکان:*`,
-        `• کۆی مامەڵەکان: ${formatNum(filtered.length)}`,
-        `• فرۆشراو / دەرچوو: ${formatNum(totalOut)}`,
-        `• وەرگیراو / هاتوو: ${formatNum(totalIn)}`,
-        `• پوختەی گۆڕانکاری: ${net > 0 ? '+' : ''}${formatNum(net)}`
+        selectedItem
+          ? `📊 *ڕاپۆرتی فرۆش: ${selectedItem.name}*`
+          : `📊 *ڕاپۆرتی گشتی فرۆش و مەغزەن*`,
+        `📅 ماوە: ${from || 'سەرەتا'} تا ${to || todayISO()}`
       ];
 
-      // Include up to 10 most recent transactions
+      if (selectedItem) {
+        lines.push(`🏷️ ئایتمی دیاریکراو: *${selectedItem.name}*`);
+      }
+      if (selectedStaff) {
+        lines.push(`👤 شاگرد: ${selectedStaff.displayName || selectedStaff.username}`);
+      }
+
+      lines.push(
+        '',
+        `• کۆی مامەڵەکان: ${formatNum(filtered.length)}`,
+        `• بڕی فرۆشراو (دەرچوو): ${formatNum(totalOut)}`,
+        `• بڕی وەرگیراو (هاتوو): ${formatNum(totalIn)}`,
+        `• پوختەی گۆڕانکاری: ${net >= 0 ? '+' : ''}${formatNum(net)}`
+      );
+
       if (filtered.length > 0) {
         lines.push('', `🧾 *دوایین فرۆشەکان:*`);
         const maxRows = 10;
@@ -2219,18 +2077,26 @@
         }
       }
 
-      lines.push('', `📦 *بڕی ئێستای مەغزەن:*`);
-      state.items.forEach(i => {
-        lines.push(`• ${i.name}: ${formatNum(i.quantity)} ${i.unit || ''}`.trim());
-      });
+      if (includeStock) {
+        const stockItems = selectedItem ? [selectedItem] : state.items;
+        if (stockItems.length > 0) {
+          lines.push(
+            '',
+            selectedItem
+              ? `📦 *بڕی ئێستای (${selectedItem.name}) لە مەغزەن:*`
+              : `📦 *بڕی ئێستای مەغزەن:*`
+          );
+          stockItems.forEach(i => {
+            lines.push(`• ${i.name}: ${formatNum(i.quantity)} ${i.unit || ''}`.trim());
+          });
+        }
+      }
 
-      const originalText = lines.join('\n');
-      let fullText = originalText;
-      // Ensure encoded URL stays safely under 1800 characters
+      let fullText = lines.join('\n');
       while (encodeURIComponent(fullText).length > 1700 && fullText.length > 100) {
         fullText = fullText.slice(0, -60);
       }
-      if (fullText.length < originalText.length) {
+      if (fullText.length < lines.join('\n').length) {
         fullText = fullText.trim() + '\n...\n(ڕاپۆرتەکە کورتکرایەوە بۆ گونجان لەگەڵ واتساپ)';
       }
       return fullText;
@@ -2290,11 +2156,10 @@
       const norm = normalizeIraqWhatsApp(raw);
       state.settings.whatsappPhone = norm || normalizeDigits(raw).replace(/[^0-9]/g, '');
       if (norm) document.getElementById('rep-wa-phone').value = norm;
+      saveLocalCache();
       window.updateWhatsappUI();
       try {
-        if (state.useMemoryFallback) {
-          saveLocalFallback();
-        } else if (authUser) {
+        if (!state.useMemoryFallback && authUser) {
           await setDoc(pubDoc('settings', 'config'), state.settings, { merge: true });
         }
         showToast(norm ? `ژمارەی واتساپ (${formatDisplayPhone(norm)}) پاشەکەوت کرا` : 'ژمارەی واتساپ پاشەکەوت کرا');
@@ -2395,7 +2260,7 @@
       try {
         if (state.useMemoryFallback) {
           state.users.push({ id: 'staff_' + Date.now(), ...payload });
-          saveLocalFallback();
+          saveLocalCache();
           renderActiveView();
         } else {
           if (!authUser) return;
@@ -2426,7 +2291,7 @@
         if (state.useMemoryFallback) {
           const u = state.users.find(x => x.id === id);
           if (u) u.password = newPass;
-          saveLocalFallback();
+          saveLocalCache();
         } else {
           if (!authUser) return;
           await updateDoc(pubDoc('users', id), { password: newPass });
@@ -2445,7 +2310,7 @@
       try {
         if (state.useMemoryFallback) {
           u.active = next;
-          saveLocalFallback();
+          saveLocalCache();
           renderActiveView();
         } else {
           if (!authUser) return;
@@ -2464,7 +2329,7 @@
         try {
           if (state.useMemoryFallback) {
             state.users = state.users.filter(x => x.id !== id);
-            saveLocalFallback();
+            saveLocalCache();
             renderActiveView();
           } else {
             if (!authUser) return;
@@ -2534,7 +2399,7 @@
         if (state.useMemoryFallback) {
           const u = state.users.find(x => x.id === state.currentUser.id);
           if (u) Object.assign(u, updates);
-          saveLocalFallback();
+          saveLocalCache();
           updateDefaultCredsVisibility();
         } else {
           if (!authUser) return;
@@ -2553,7 +2418,6 @@
       }
     });
 
-    // Admin Password Recovery Modal Logic
     window.openRecoveryModal = () => {
       document.getElementById('recovery-code-input').value = '';
       window.openModal('modal-recovery');
@@ -2578,7 +2442,7 @@
             adminUser.password = '1234';
             adminUser.active = true;
           }
-          saveLocalFallback();
+          saveLocalCache();
           updateDefaultCredsVisibility();
         } else {
           if (!authUser) return;
@@ -2616,10 +2480,9 @@
       e.preventDefault();
       state.settings.googleSheetUrl = document.getElementById('backup-sheet-url').value.trim();
       state.settings.autoSyncSheets = document.getElementById('backup-auto-sync').checked;
+      saveLocalCache();
       try {
-        if (state.useMemoryFallback) {
-          saveLocalFallback();
-        } else if (authUser) {
+        if (!state.useMemoryFallback && authUser) {
           await setDoc(pubDoc('settings', 'config'), state.settings, { merge: true });
         }
         showToast('ڕێکخستنی گۆگڵ شیت پاشەکەوت کرا');
@@ -2689,7 +2552,6 @@
       }
       window.updateSalePreview();
 
-      // Read-only inventory cards
       const invGrid = document.getElementById('staff-inventory-grid');
       invGrid.innerHTML = state.items.map(i => `
         <div class="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-[#E5E9F2] dark:border-slate-800 shadow-sm">
@@ -2699,7 +2561,6 @@
         </div>
       `).join('');
 
-      // My Sales History
       const mySales = state.sales.filter(s => s.staffId === state.currentUser.id);
       const today = todayISO();
       const todayCount = mySales.filter(s => (s.createdAt || '').startsWith(today)).length;
@@ -2790,7 +2651,7 @@
           itemA.quantity = newQtyA;
           itemB.quantity = newQtyB;
           state.sales.unshift({ id: 'sale_' + Date.now(), ...saleRecord });
-          saveLocalFallback();
+          saveLocalCache();
           renderStaffView();
         } else {
           if (!authUser) return;
@@ -2818,7 +2679,7 @@
     });
 
     // ---------------------------------------------------------
-    // UI Helpers (Modals, Theme, Drawer) & Database Boot
+    // UI Helpers & Database Boot
     // ---------------------------------------------------------
     window.openModal = (id) => {
       const el = document.getElementById(id);
@@ -2874,6 +2735,10 @@
       }
 
       try {
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+          ? JSON.parse(__firebase_config)
+          : DEFAULT_FIREBASE_CONFIG;
+
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
@@ -2889,14 +2754,15 @@
         await seedIfEmptyFirestore();
         attachFirestoreListeners();
       } catch (err) {
-        console.error('Firebase init failed, switching to offline localStorage fallback:', err);
+        console.error('Firebase init failed, switching to local fallback:', err);
         state.useMemoryFallback = true;
-        seedMemoryFallback();
+        const syncText = document.getElementById('login-sync-text');
+        if (syncText) syncText.textContent = 'دۆخی پاشەکەوتی ناوخۆیی (Offline)';
+        loadLocalFallback();
         finishLoading();
       }
     }
 
-    // Boot Application
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       initDatabase();
@@ -2904,4 +2770,3 @@
   </script>
 </body>
 </html>
-```
