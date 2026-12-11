@@ -1,1 +1,27 @@
-{"name":"سیستەمی مەغزەن و فرۆش","short_name":"مەغزەن و فرۆش","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0B1120","theme_color":"#4F46E5","dir":"rtl","lang":"ckb","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},{"src":"./icon.svg","sizes":"192x192 512x512","type":"image/svg+xml","purpose":"maskable"}]}
+{
+  "name": "سیستەمی بەڕێوەبردنی مەغزەن و فرۆش",
+  "short_name": "مەغزەن و فرۆش",
+  "description": "سیستەمی بەڕێوەبردنی مەغزەن، فرۆش و کارمەندەکان",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ckb",
+  "background_color": "#0B1120",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
