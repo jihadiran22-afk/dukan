@@ -139,7 +139,7 @@
 </section>
 
 <section id="mgr-tab-reports" class="hidden space-y-6 animate-fade-up">
-<div class="bg-white dark:bg-[#111827] p-2 rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm grid grid-cols-2 gap-2 no-print"><button type="button" id="rep-sub-sales" onclick="window.switchReportSubTab('sales')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer bg-indigo-600 text-white shadow-md shadow-indigo-600/20"><i data-lucide="receipt" class="w-4 h-4 shrink-0"></i><span>ڕاپۆرتی فرۆشەکان</span></button><button type="button" id="rep-sub-inventory" onclick="window.switchReportSubTab('inventory')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="warehouse" class="w-4 h-4 shrink-0"></i><span>ڕاکێشانی ڕاپۆرتی مەغزەن</span></button></div>
+<div class="bg-white dark:bg-[#111827] p-1.5 sm:p-2 rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm grid grid-cols-3 gap-1.5 sm:gap-2 no-print"><button type="button" id="rep-sub-sales" onclick="window.switchReportSubTab('sales')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-[11px] sm:text-sm font-extrabold flex items-center justify-center gap-1.5 sm:gap-2 transition cursor-pointer bg-indigo-600 text-white shadow-md shadow-indigo-600/20"><i data-lucide="receipt" class="w-4 h-4 shrink-0"></i><span>ڕاپۆرتی فرۆش</span></button><button type="button" id="rep-sub-inventory" onclick="window.switchReportSubTab('inventory')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-[11px] sm:text-sm font-extrabold flex items-center justify-center gap-1.5 sm:gap-2 transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="warehouse" class="w-4 h-4 shrink-0"></i><span>ڕاپۆرتی مەغزەن</span></button><button type="button" id="rep-sub-dailydiff" onclick="window.switchReportSubTab('dailydiff')" class="py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-[11px] sm:text-sm font-extrabold flex items-center justify-center gap-1.5 sm:gap-2 transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="scale" class="w-4 h-4 shrink-0"></i><span>جیاوازی ڕۆژانە</span></button></div>
 <div id="rep-panel-sales" class="space-y-6">
 <div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm space-y-4 no-print">
 <div class="flex flex-wrap items-center gap-2"><span class="text-xs font-bold text-slate-500 dark:text-slate-400 ml-1">ماوەی خێرا:</span><button type="button" onclick="window.setReportPreset('today')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 text-xs font-bold transition cursor-pointer">ئەمڕۆ</button><button type="button" onclick="window.setReportPreset('7days')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 text-xs font-bold transition cursor-pointer">٧ ڕۆژ</button><button type="button" onclick="window.setReportPreset('month')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 text-xs font-bold transition cursor-pointer">ئەم مانگە</button><button type="button" onclick="window.setReportPreset('all')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 hover:text-indigo-600 text-xs font-bold transition cursor-pointer">هەمووی</button></div>
@@ -200,6 +200,49 @@
 <button type="button" onclick="window.openInvExportModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/20 transition cursor-pointer shrink-0 w-full sm:w-auto"><i data-lucide="send" class="w-4 h-4"></i><span>هاوبەشکردن و دەرکردن</span></button>
 </div>
 <div class="print-card bg-white dark:bg-[#111827] rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm overflow-hidden"><div class="px-5 py-4 border-b border-[#E5E9F2] dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-sm font-extrabold text-slate-900 dark:text-white">خشتەی وردەکاری ڕاپۆرتی مەغزەن و نرخەکان</h3><p id="inv-rep-timestamp" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums"></p></div><span id="inv-rep-table-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold tabular-nums">0 ئایتم</span></div><div class="hidden md:block print:block overflow-x-auto"><table class="w-full text-right text-sm"><thead class="bg-slate-50 dark:bg-slate-900/60 text-xs font-bold text-slate-500 dark:text-slate-400 border-b border-[#E5E9F2] dark:border-slate-800"><tr><th class="px-3 py-3">#</th><th class="px-3 py-3">ناوی ئایتم</th><th class="px-3 py-3">یەکە</th><th class="px-3 py-3">بڕی ئێستا</th><th class="px-3 py-3 whitespace-nowrap">نرخی یەکە (د.ع)</th><th class="px-3 py-3 whitespace-nowrap">کۆی پارە (د.ع)</th><th class="px-3 py-3">کۆی دەرچوو</th><th class="px-3 py-3">کۆی هاتوو</th><th class="px-3 py-3">دەستکاری</th><th class="px-3 py-3">دۆخ</th></tr></thead><tbody id="inv-rep-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody><tfoot class="bg-indigo-50/70 dark:bg-indigo-500/10 border-t-2 border-indigo-200 dark:border-indigo-500/30"><tr><td colspan="5" class="px-4 py-3.5 text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">کۆی گشتی پارەی هەموو ئایتمەکان:</td><td colspan="5" id="inv-rep-tfoot-total" class="px-4 py-3.5 text-sm sm:text-base font-extrabold text-indigo-700 dark:text-indigo-300 tabular-nums whitespace-nowrap">0 د.ع</td></tr></tfoot></table></div><div id="inv-rep-mobile-cards" class="md:hidden divide-y divide-slate-100 dark:divide-slate-800/80 no-print"></div><div class="md:hidden px-4 py-3.5 bg-indigo-50/70 dark:bg-indigo-500/10 border-t-2 border-indigo-200 dark:border-indigo-500/30 flex items-center justify-between gap-2 no-print"><span class="text-xs font-extrabold text-slate-900 dark:text-white">کۆی گشتی ئەم خشتەیە:</span><span id="inv-rep-mobile-tfoot-total" class="text-sm font-extrabold text-indigo-700 dark:text-indigo-300 tabular-nums">0 د.ع</span></div></div>
+</div>
+
+<div id="rep-panel-dailydiff" class="hidden space-y-6">
+<div class="bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm space-y-4 no-print">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0"><i data-lucide="scale" class="w-5 h-5"></i></div>
+<div><h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">پشکنینی جیاوازی ڕۆژانەی ئایتمەکان (د.ع)</h2><p class="text-xs text-slate-500 dark:text-slate-400">جیاوازی بڕی هەر ئایتمێک لە سەرەتای ڕۆژەوە تا کۆتایی ڕۆژ × نرخی دیاریکراوی یەکە</p></div>
+</div>
+<div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 self-start sm:self-center">
+<button type="button" onclick="window.stepDailyDiffDate(-1)" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer" title="ڕۆژی پێشوو"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+<input id="ddiff-date" type="date" dir="ltr" onchange="window.onDailyDiffDateChange(this.value)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-xs font-extrabold tabular-nums outline-none cursor-pointer"/>
+<button type="button" id="ddiff-next-btn" onclick="window.stepDailyDiffDate(1)" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer" title="ڕۆژی دواتر"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+<button type="button" id="ddiff-today-btn" onclick="window.setDailyDiffToday()" class="hidden px-2.5 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 text-[11px] font-extrabold transition cursor-pointer">ئەمڕۆ</button>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+<div class="relative flex-1 max-w-md"><span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 pointer-events-none"><i data-lucide="search" class="w-4 h-4"></i></span><input id="ddiff-search" type="text" oninput="window.renderDailyDiffReport()" placeholder="گەڕان بەدوای ناوی ئایتم..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500"/></div>
+<div class="flex flex-wrap items-center gap-3">
+<label class="inline-flex items-center gap-2 cursor-pointer select-none"><input id="ddiff-only-changed" type="checkbox" checked onchange="window.renderDailyDiffReport()" class="w-4 h-4 rounded text-indigo-600 border-slate-300"/><span class="text-xs font-bold text-slate-700 dark:text-slate-300">تەنها ئایتمە گۆڕاوەکان</span></label>
+<button type="button" onclick="window.exportDailyDiffCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition cursor-pointer"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i><span>ئێکسڵ (CSV)</span></button>
+</div>
+</div>
+</div>
+
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+<div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm"><div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">کۆی جیاوازی پارە (Δبڕ × نرخ)</div><div id="ddiff-sum-total" class="text-lg sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums break-words">0 د.ع</div><div class="text-[10px] font-semibold text-slate-400 mt-1">کۆی گشتی هەموو گۆڕانکارییەکانی ئەم ڕۆژە</div></div>
+<div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm"><div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">لە کڕین و فرۆشتنەوە</div><div id="ddiff-sum-sales" class="text-lg sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums break-words">0 د.ع</div><div class="text-[10px] font-semibold text-slate-400 mt-1">قازانجی پاک لە ئاڵوگۆڕەکان</div></div>
+<div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm"><div class="text-xs font-semibold text-amber-600 dark:text-amber-400 mb-1">لە دەستکاری دەستییەوە</div><div id="ddiff-sum-adj" class="text-lg sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums break-words">0 د.ع</div><div class="text-[10px] font-semibold text-slate-400 mt-1">زیادکردن / کەمکردنی بێ بەرامبەر</div></div>
+<div class="print-card bg-white dark:bg-[#111827] rounded-2xl p-4 sm:p-5 border border-[#E5E9F2] dark:border-slate-800 shadow-sm"><div class="text-xs font-semibold text-rose-600 dark:text-rose-400 mb-1">ئایتمی گۆڕاو بە نرخی ٠</div><div id="ddiff-zero-price-count" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">0</div><div class="text-[10px] font-semibold text-slate-400 mt-1">ئەگەر زیاتر لە ٠ بێت حیساب تێکدەدات</div></div>
+</div>
+
+<div id="ddiff-reconcile-banner" class="hidden rounded-2xl p-4 border text-xs sm:text-sm space-y-1.5"></div>
+
+<div class="print-card bg-white dark:bg-[#111827] rounded-2xl border border-[#E5E9F2] dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="px-5 py-4 border-b border-[#E5E9F2] dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+<div><h3 class="text-sm font-extrabold text-slate-900 dark:text-white">خشتەی جیاوازی بڕ و پارەی ئایتمەکان (سەرەتای ڕۆژ ← کۆتایی)</h3><p id="ddiff-table-sub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums"></p></div>
+<span id="ddiff-table-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold tabular-nums">0 ئایتم</span>
+</div>
+<div class="hidden md:block print:block overflow-x-auto"><table class="w-full text-right text-sm"><thead class="bg-slate-50 dark:bg-slate-900/60 text-xs font-bold text-slate-500 dark:text-slate-400 border-b border-[#E5E9F2] dark:border-slate-800"><tr><th class="px-3 py-3">#</th><th class="px-3 py-3">ناوی ئایتم</th><th class="px-3 py-3 whitespace-nowrap">سەرەتای ڕۆژ</th><th class="px-3 py-3 whitespace-nowrap">ئێستا / کۆتایی</th><th class="px-3 py-3 whitespace-nowrap">جیاوازی بڕ</th><th class="px-3 py-3 whitespace-nowrap">نرخی یەکە (د.ع)</th><th class="px-3 py-3 whitespace-nowrap">جیاوازی پارە (د.ع)</th></tr></thead><tbody id="ddiff-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody><tfoot class="bg-indigo-50/70 dark:bg-indigo-500/10 border-t-2 border-indigo-200 dark:border-indigo-500/30"><tr><td colspan="6" class="px-4 py-3.5 text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">کۆی گشتی جیاوازی پارەی ئەم خشتەیە:</td><td id="ddiff-tfoot-total" class="px-4 py-3.5 text-sm sm:text-base font-extrabold text-indigo-700 dark:text-indigo-300 tabular-nums whitespace-nowrap" dir="ltr">0 د.ع</td></tr></tfoot></table></div>
+<div id="ddiff-mobile-cards" class="md:hidden divide-y divide-slate-100 dark:divide-slate-800/80 no-print"></div>
+<div class="md:hidden px-4 py-3.5 bg-indigo-50/70 dark:bg-indigo-500/10 border-t-2 border-indigo-200 dark:border-indigo-500/30 flex items-center justify-between gap-2 no-print"><span class="text-xs font-extrabold text-slate-900 dark:text-white">کۆی گشتی جیاوازی پارە:</span><span id="ddiff-mobile-tfoot-total" class="text-sm font-extrabold text-indigo-700 dark:text-indigo-300 tabular-nums" dir="ltr">0 د.ع</span></div>
+</div>
 </div>
 </section>
 
@@ -404,7 +447,7 @@ import{getAuth,signInAnonymously,signInWithCustomToken}from"https://www.gstatic.
 import{getFirestore,collection,doc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,getDocs,getDoc}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
 const DEFAULT_FIREBASE_CONFIG={apiKey:"AIzaSyCjlq1UfYB7aEzm48fFcK07cM3t1741wjM",authDomain:"dukan-c9943.firebaseapp.com",projectId:"dukan-c9943",storageBucket:"dukan-c9943.firebasestorage.app",messagingSenderId:"668061986243",appId:"1:668061986243:web:d81132ff69cad3ca72a176",measurementId:"G-4G5Z4DRX0M"};
-const state={users:[],items:[],sales:[],adjustments:[],devices:[],dailySnapshots:[],verificationCodes:{},settings:{whatsappPhone:'',googleSheetUrl:'',autoSyncSheets:true,deviceLockEnabled:false},currentUser:null,activeTab:'inventory',reportSubTab:'sales',invFilter:'available',staffInvTab:'active',invMoneyDate:'',useMemoryFallback:false};
+const state={users:[],items:[],sales:[],adjustments:[],devices:[],dailySnapshots:[],verificationCodes:{},settings:{whatsappPhone:'',googleSheetUrl:'',autoSyncSheets:true,deviceLockEnabled:false},currentUser:null,activeTab:'inventory',reportSubTab:'sales',invFilter:'available',staffInvTab:'active',invMoneyDate:'',dailyDiffDate:'',useMemoryFallback:false};
 let db=null,auth=null,authUser=null,pendingItemWaMessages=[],isFlushingSheetQueue=false,appLoaded=false,confirmCallback=null;
 const priceSaveTimers={};
 const appId=typeof __app_id!=='undefined'?__app_id:'kurdish-inventory-app';
@@ -428,8 +471,9 @@ const formatNum=(n)=>(Number(n)||0).toLocaleString('en-US',{maximumFractionDigit
 const todayISO=()=>new Date().toISOString().slice(0,10);
 const getIraqTodayISO=(dt=new Date())=>new Date(dt.getTime()+10800000).toISOString().slice(0,10);
 const shiftISODate=(iso,days)=>{const d=new Date(`${iso}T12:00:00Z`);d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);};
+const toIraqDateISO=(iso)=>{if(!iso)return'';const d=new Date(iso);return isNaN(d.getTime())?String(iso).slice(0,10):getIraqTodayISO(d);};
 let lastTrackedIraqDay=getIraqTodayISO(),lastSyncedSnapshotKey='',itemsLoadedOnce=false,snapshotsLoadedOnce=false;
-state.invMoneyDate=lastTrackedIraqDay;
+state.invMoneyDate=lastTrackedIraqDay;state.dailyDiffDate=lastTrackedIraqDay;
 const formatDateTime=(iso)=>{if(!iso)return'-';const d=new Date(iso);return`${d.toISOString().slice(0,10)}  ${d.toTimeString().slice(0,5)}`;};
 const escapeHtml=(s)=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const gen6Code=()=>String(Math.floor(100000+Math.random()*900000));
@@ -498,7 +542,7 @@ document.getElementById('login-form').addEventListener('submit',(e)=>{e.preventD
 window.logout=()=>{state.currentUser=null;document.getElementById('manager-view').classList.add('hidden');document.getElementById('staff-view').classList.add('hidden');checkDeviceAccess();};
 function syncUserHeaders(){if(!state.currentUser)return;if(state.currentUser.role==='manager'){document.getElementById('sidebar-mgr-name').textContent=state.currentUser.displayName||'بەڕێوەبەر';document.getElementById('sidebar-mgr-user').textContent='@'+state.currentUser.username;}else document.getElementById('staff-header-name').textContent=state.currentUser.displayName||state.currentUser.username;}
 function syncSettingsInputs(){const wa=document.getElementById('rep-wa-phone');if(wa&&document.activeElement!==wa)wa.value=state.settings.whatsappPhone||'';const url=document.getElementById('backup-sheet-url');if(url&&document.activeElement!==url)url.value=state.settings.googleSheetUrl||'';const auto=document.getElementById('backup-auto-sync');if(auto)auto.checked=state.settings.autoSyncSheets!==false;updateSheetQueueBadge();window.updateWhatsappUI();window.renderInventoryReport();renderDevicesTab();}
-function renderActiveView(){rebuildItemLedgers();if(!state.currentUser)return;if(state.currentUser.role==='manager'){renderKPIs();window.renderInventory();renderManagerTradeTab();renderAdjustments();populateReportFilters();if(state.activeTab==='reports'){window.renderReports();window.renderInventoryReport();}if(state.activeTab==='devices')renderDevicesTab();renderStaffTable();syncProfileForm();updateSheetQueueBadge();}else renderStaffView();if(activeLedgerItemId&&!document.getElementById('modal-item-ledger')?.classList.contains('hidden'))window.renderItemLedgerModal();lucide.createIcons();}
+function renderActiveView(){rebuildItemLedgers();if(!state.currentUser)return;if(state.currentUser.role==='manager'){renderKPIs();window.renderInventory();renderManagerTradeTab();renderAdjustments();populateReportFilters();if(state.activeTab==='reports'){window.renderReports();window.renderInventoryReport();window.renderDailyDiffReport();}if(state.activeTab==='devices')renderDevicesTab();renderStaffTable();syncProfileForm();updateSheetQueueBadge();}else renderStaffView();if(activeLedgerItemId&&!document.getElementById('modal-item-ledger')?.classList.contains('hidden'))window.renderItemLedgerModal();lucide.createIcons();}
 
 const SETTINGS_SUBTABS=['staff','devices','profile','backup'];
 const TAB_TITLES={inventory:'داشبۆرد و مەغزەن',trade:'کڕین و فرۆشتن',reports:'ڕاپۆرتی فرۆش و مەغزەن',settings:'ڕێکخستنەکان',staff:'بەڕێوەبردنی کارمەندەکان',devices:'مۆبایل و ئاسایش',profile:'ڕێکخستنی بەڕێوەبەر',backup:'بەستنەوە بە جیمەیڵ و پاشەکەوت'};
@@ -506,7 +550,7 @@ window.switchManagerTab=(tab)=>{state.activeTab=tab;document.getElementById('mgr
 window.openSalesExportModal=()=>{window.updateWhatsappUI();window.openModal('modal-sales-export');lucide.createIcons({nodes:[document.getElementById('modal-sales-export')]});};
 window.openInvExportModal=()=>{refreshInvWhatsappPreview();window.openModal('modal-inv-export');lucide.createIcons({nodes:[document.getElementById('modal-inv-export')]});};
 
-window.switchReportSubTab=(sub)=>{if(!state.currentUser||state.currentUser.role!=='manager')return;state.reportSubTab=sub;const isS=sub==='sales';document.getElementById('rep-panel-sales').classList.toggle('hidden',!isS);document.getElementById('rep-panel-inventory').classList.toggle('hidden',isS);const bS=document.getElementById('rep-sub-sales'),bI=document.getElementById('rep-sub-inventory');const actC='py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer bg-indigo-600 text-white shadow-md shadow-indigo-600/20',inC='py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';bS.className=isS?actC:inC;bI.className=isS?inC:actC;isS?window.renderReports():window.renderInventoryReport(true);lucide.createIcons();};
+window.switchReportSubTab=(sub)=>{if(!state.currentUser||state.currentUser.role!=='manager')return;state.reportSubTab=sub;const isS=sub==='sales',isI=sub==='inventory',isD=sub==='dailydiff';document.getElementById('rep-panel-sales').classList.toggle('hidden',!isS);document.getElementById('rep-panel-inventory').classList.toggle('hidden',!isI);document.getElementById('rep-panel-dailydiff').classList.toggle('hidden',!isD);const bS=document.getElementById('rep-sub-sales'),bI=document.getElementById('rep-sub-inventory'),bD=document.getElementById('rep-sub-dailydiff');const actC='py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-[11px] sm:text-sm font-extrabold flex items-center justify-center gap-1.5 sm:gap-2 transition cursor-pointer bg-indigo-600 text-white shadow-md shadow-indigo-600/20',inC='py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-[11px] sm:text-sm font-extrabold flex items-center justify-center gap-1.5 sm:gap-2 transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';bS.className=isS?actC:inC;bI.className=isI?actC:inC;if(bD)bD.className=isD?actC:inC;if(isS)window.renderReports();else if(isI)window.renderInventoryReport(true);else window.renderDailyDiffReport();lucide.createIcons();};
 
 function renderKPIs(){const td=todayISO();document.getElementById('kpi-total-items').textContent=formatNum(state.items.length);document.getElementById('kpi-today-sales').textContent=formatNum(state.sales.filter(s=>(s.createdAt||'').startsWith(td)).length);document.getElementById('kpi-all-sales').textContent=formatNum(state.sales.length);document.getElementById('kpi-active-staff').textContent=formatNum(state.users.filter(u=>u.role==='staff'&&u.active).length);}
 window.toggleItemPin=async(id)=>{const it=state.items.find(x=>x.id===id);if(!it)return;const next=!it.pinned;it.pinned=next;saveLocalCache();renderActiveView();try{if(!state.useMemoryFallback&&authUser)await updateDoc(pubDoc('items',id),{pinned:next});showToast(next?`«${it.name}» لە سەرەوە جێگیر کرا ⭐`:`جێگیرکردنی «${it.name}» لابرا`,'info');}catch(e){showToast('هەڵە لە پاشەکەوتکردن','error');}};
@@ -556,6 +600,134 @@ window.renderInventoryReport=(force=false)=>{if(!state.currentUser||state.curren
 window.copyInvReportText=()=>copyTextSafe(buildInventoryReportText(false));
 window.exportInventoryReportCSV=()=>{const{filtered}=getInventoryReportRows(),h=['ناوی ئایتم','یەکە','بڕی ئێستا','کۆی دەرچوو','کۆی هاتوو','دەستکاری','دۆخ'],r=filtered.map(x=>[x.name,x.unit||'',x.qty,x.totalOut,x.totalIn,x.totalAdj,x.status==='zero'?'نەماوە':x.status==='low'?'کەمبوو':'بەردەست']),csv='\uFEFF'+[h,...r].map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=`warehouse_report_${todayISO()}.csv`;a.click();showToast('فایلی ئێکسڵی مەغزەن دابەزێنرا');};
 window.exportInventoryFinancialCSV=()=>{const{filtered}=getInventoryReportRows();let sum=0;filtered.forEach(x=>{sum+=x.totalMoney;});const h=['ناوی ئایتم','یەکە','بڕی ئێستا','نرخی یەکە (د.ع)','کۆی پارەی ئایتم (د.ع)'],r=filtered.map(x=>[x.name,x.unit||'',x.qty,x.unitPrice,x.totalMoney]),tot=['مەجموعی گشتی هەموو پارە (د.ع)','','','',sum],csv='\uFEFF'+[h,...r,tot].map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=`warehouse_financial_report_${todayISO()}.csv`;a.click();showToast('فایلی ئێکسڵی دارایی (بە نرخەوە) دابەزێنرا');};
+
+window.onDailyDiffDateChange=(val)=>{const today=getIraqTodayISO();let d=(val||'').trim()||today;if(d>today)d=today;state.dailyDiffDate=d;window.renderDailyDiffReport();};
+window.stepDailyDiffDate=(delta)=>{const today=getIraqTodayISO(),cur=state.dailyDiffDate||today;let next=shiftISODate(cur,delta);if(next>today)next=today;state.dailyDiffDate=next;window.renderDailyDiffReport();};
+window.setDailyDiffToday=()=>{state.dailyDiffDate=getIraqTodayISO();window.renderDailyDiffReport();};
+
+function getDailyDiffData(){
+const today=getIraqTodayISO();
+if(!state.dailyDiffDate||state.dailyDiffDate>today)state.dailyDiffDate=today;
+const selDate=state.dailyDiffDate;
+const sq=(document.getElementById('ddiff-search')?.value||'').trim().toLowerCase();
+const onlyChanged=document.getElementById('ddiff-only-changed')?.checked!==false;
+const allRows=state.items.map(it=>{
+const curQty=Number(it.quantity)||0,unitPrice=Number(it.unitPrice)||0,evs=itemLedgerCache.get(it.id)||[];
+let afterDelta=0,salesOut=0,salesIn=0,salesNet=0,adjNet=0,txCount=0,adjCount=0;
+evs.forEach(ev=>{
+const ed=toIraqDateISO(ev.createdAt),d=Number(ev.delta)||0;
+if(ed>selDate){afterDelta+=d;}
+else if(ed===selDate){
+if(ev.kind==='sale_out'){salesOut+=Math.abs(d);salesNet+=d;txCount++;}
+else if(ev.kind==='sale_in'){salesIn+=d;salesNet+=d;txCount++;}
+else if(ev.kind==='adjustment'){adjNet+=d;adjCount++;}
+}
+});
+const dayDelta=salesNet+adjNet,endQty=curQty-afterDelta,startQty=endQty-dayDelta;
+const moneyDiff=dayDelta*unitPrice,salesMoneyDiff=salesNet*unitPrice,adjMoneyDiff=adjNet*unitPrice;
+const moved=(Math.abs(dayDelta)>1e-9||txCount>0||adjCount>0);
+const missingPrice=(Math.abs(dayDelta)>1e-9&&unitPrice===0);
+return{id:it.id,name:it.name,unit:it.unit||'',pinned:!!it.pinned,archived:!!it.archived,startQty,endQty,qtyDiff:dayDelta,salesNet,adjNet,txCount,adjCount,unitPrice,moneyDiff,salesMoneyDiff,adjMoneyDiff,moved,missingPrice};
+});
+allRows.sort((a,b)=>{
+if(a.missingPrice!==b.missingPrice)return a.missingPrice?-1:1;
+const am=Math.abs(a.moneyDiff),bm=Math.abs(b.moneyDiff);
+if(bm!==am)return bm-am;
+const aq=Math.abs(a.qtyDiff),bq=Math.abs(b.qtyDiff);
+if(bq!==aq)return bq-aq;
+return compareKurdish(a.name,b.name);
+});
+let sumTotal=0,sumSales=0,sumAdj=0,zeroPriceCount=0;
+allRows.forEach(r=>{sumTotal+=r.moneyDiff;sumSales+=r.salesMoneyDiff;sumAdj+=r.adjMoneyDiff;if(r.missingPrice)zeroPriceCount++;});
+const filtered=allRows.filter(r=>(!onlyChanged||r.moved)&&(!sq||(r.name||'').toLowerCase().includes(sq)||(r.unit||'').toLowerCase().includes(sq)));
+return{selDate,today,allRows,filtered,sumTotal,sumSales,sumAdj,zeroPriceCount};
+}
+
+window.renderDailyDiffReport=()=>{
+if(!state.currentUser||state.currentUser.role!=='manager')return;
+const tb=document.getElementById('ddiff-tbody'),mc=document.getElementById('ddiff-mobile-cards');
+if(!tb)return;
+const{selDate,today,filtered,sumTotal,sumSales,sumAdj,zeroPriceCount}=getDailyDiffData();
+const isToday=(selDate===today),inp=document.getElementById('ddiff-date'),nextBtn=document.getElementById('ddiff-next-btn'),todayBtn=document.getElementById('ddiff-today-btn');
+if(inp){inp.max=today;if(inp.value!==selDate)inp.value=selDate;}
+if(nextBtn){nextBtn.disabled=isToday;nextBtn.classList.toggle('opacity-35',isToday);nextBtn.classList.toggle('pointer-events-none',isToday);}
+if(todayBtn)todayBtn.classList.toggle('hidden',isToday);
+const fmtMoney=(v)=>`<span dir="ltr">${v>0?'+':''}${formatNum(v)}</span> <span class="text-xs sm:text-sm font-bold">د.ع</span>`;
+const elTot=document.getElementById('ddiff-sum-total'),elSal=document.getElementById('ddiff-sum-sales'),elAdj=document.getElementById('ddiff-sum-adj'),elZp=document.getElementById('ddiff-zero-price-count');
+if(elTot){elTot.innerHTML=fmtMoney(sumTotal);elTot.className=`text-lg sm:text-2xl font-extrabold tabular-nums break-words ${sumTotal>0?'text-emerald-600 dark:text-emerald-400':sumTotal<0?'text-rose-600 dark:text-rose-400':'text-indigo-600 dark:text-indigo-400'}`;}
+if(elSal){elSal.innerHTML=fmtMoney(sumSales);elSal.className=`text-lg sm:text-2xl font-extrabold tabular-nums break-words ${sumSales>0?'text-emerald-600 dark:text-emerald-400':sumSales<0?'text-rose-600 dark:text-rose-400':'text-slate-700 dark:text-slate-300'}`;}
+if(elAdj){elAdj.innerHTML=fmtMoney(sumAdj);elAdj.className=`text-lg sm:text-2xl font-extrabold tabular-nums break-words ${sumAdj>0?'text-emerald-600 dark:text-emerald-400':sumAdj<0?'text-rose-600 dark:text-rose-400':'text-amber-600 dark:text-amber-400'}`;}
+if(elZp)elZp.textContent=formatNum(zeroPriceCount);
+
+const recEl=document.getElementById('ddiff-reconcile-banner');
+if(recEl){
+const snapInfo=getSnapshotForDate(selDate),prevSnap=getPreviousSnapshotBefore(selDate),msgs=[];
+if(zeroPriceCount>0){msgs.push(`⚠️ <strong>${formatNum(zeroPriceCount)} ئایتم</strong> لەم ڕۆژەدا بڕەکەی گۆڕاوە بەڵام <strong>نرخی یەکەکەی سفرە (٠)</strong>؛ ئەمە ڕاستەوخۆ جیاوازی قازانج تێکدەدات (لە سەرەوەی خشتەکە بە ڕەنگی زەرد نیشان دراون).`);}
+if(Math.abs(sumAdj)>0.01){msgs.push(`🛠️ <strong>دەستکاری دەستی (بێ بەرامبەر)</strong> لەم ڕۆژەدا بە بڕی <span dir="ltr" class="font-extrabold">${sumAdj>0?'+':''}${formatNum(sumAdj)} د.ع</span> کاریگەری لەسەر کۆی مەغزەن هەبووە.`);}
+if(snapInfo.totalMoney!==null&&prevSnap){
+const snapDiff=snapInfo.totalMoney-prevSnap.totalMoney,unexplained=snapDiff-sumTotal;
+if(Math.abs(unexplained)>=1){
+msgs.push(`🔍 <strong>بەراورد لەگەڵ جیاوازی قاسەی مەغزەن:</strong> جیاوازی تۆماری مەغزەن (<span dir="ltr" class="font-extrabold">${snapDiff>0?'+':''}${formatNum(snapDiff)} د.ع</span>) لەگەڵ کۆی (Δبڕ × نرخ) (<span dir="ltr" class="font-extrabold">${sumTotal>0?'+':''}${formatNum(sumTotal)} د.ع</span>) بە بڕی <span dir="ltr" class="font-extrabold">${unexplained>0?'+':''}${formatNum(unexplained)} د.ع</span> جیاوازە؛ ئەم بڕە بە هۆی <strong>گۆڕینی نرخی یەکەی ئایتمێک</strong> یان <strong>سڕینەوە/زیادکردنی ئایتم</strong> لەم ڕۆژەدا دروست بووە.`);
+}else if(!msgs.length){
+msgs.push(`✅ <strong>حیساب ١٠٠٪ یەک دەگرێتەوە:</strong> جیاوازی کۆی مەغزەن ڕێک یەکسانە بە کۆی (جیاوازی بڕ × نرخ)ی ئەم خشتەیە.`);
+}
+}
+if(msgs.length){
+const isOk=(msgs.length===1&&msgs[0].startsWith('✅'));
+recEl.className=isOk?'rounded-2xl p-4 border text-xs sm:text-sm space-y-1.5 bg-emerald-50/80 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-200':'rounded-2xl p-4 border text-xs sm:text-sm space-y-1.5 bg-amber-50/90 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-200';
+recEl.innerHTML=msgs.map(m=>`<div class="leading-relaxed">${m}</div>`).join('');
+recEl.classList.remove('hidden');
+}else recEl.classList.add('hidden');
+}
+
+const subEl=document.getElementById('ddiff-table-sub'),bdEl=document.getElementById('ddiff-table-badge');
+if(subEl)subEl.textContent=`بەرواری هەڵبژێردراو: ${selDate} • ڕیزبەندی: گەورەترین جیاوازی پارە لە سەرەوە (کلیک لە ناوی هەر ئایتمێک بکە بۆ کەشفی جووڵەکانی)`;
+if(bdEl)bdEl.textContent=`${formatNum(filtered.length)} ئایتم`;
+let filtSum=0;filtered.forEach(r=>{filtSum+=r.moneyDiff;});
+const ftTxt=`${filtSum>0?'+':''}${formatNum(filtSum)} د.ع`,ft1=document.getElementById('ddiff-tfoot-total'),ft2=document.getElementById('ddiff-mobile-tfoot-total');
+if(ft1)ft1.textContent=ftTxt;if(ft2)ft2.textContent=ftTxt;
+
+if(!filtered.length){
+tb.innerHTML=`<tr><td colspan="7" class="px-4 py-8 text-center text-xs text-slate-400">لە بەرواری ${selDate} هیچ ئایتمێک گۆڕانکاری بەسەردا نەهاتووە.</td></tr>`;
+if(mc)mc.innerHTML=`<div class="p-6 text-center text-xs text-slate-400">لە بەرواری ${selDate} هیچ ئایتمێک گۆڕانکاری بەسەردا نەهاتووە.</div>`;
+return;
+}
+
+tb.innerHTML=filtered.map((r,i)=>{
+const qCls=r.qtyDiff>0?'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400':r.qtyDiff<0?'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400':'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+const mCls=r.moneyDiff>0?'text-emerald-700 dark:text-emerald-400':r.moneyDiff<0?'text-rose-600 dark:text-rose-400':'text-slate-500 dark:text-slate-400';
+const subParts=[];
+if(Math.abs(r.salesNet)>1e-9)subParts.push(`فرۆش: ${r.salesNet>0?'+':''}${formatNum(r.salesNet)}`);
+if(Math.abs(r.adjNet)>1e-9)subParts.push(`دەستکاری: ${r.adjNet>0?'+':''}${formatNum(r.adjNet)}`);
+const subLine=(r.adjCount>0&&r.txCount>0)||r.adjCount>0?`<div class="text-[10px] font-bold text-slate-400 mt-0.5 tabular-nums" dir="ltr">${subParts.join(' | ')}</div>`:'';
+const priceCell=r.missingPrice?`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[11px] font-extrabold whitespace-nowrap">نرخ = 0 ⚠️</span>`:`<span class="text-xs font-bold text-slate-600 dark:text-slate-300 tabular-nums whitespace-nowrap" dir="ltr">${formatNum(r.unitPrice)}</span>`;
+return`<tr class="${r.missingPrice?'bg-amber-50/50 dark:bg-amber-500/5':'hover:bg-slate-50/70 dark:hover:bg-slate-800/40'}"><td class="px-3 py-3 text-xs text-slate-400">${i+1}</td><td class="px-3 py-3 font-extrabold whitespace-nowrap"><button type="button" onclick="window.openItemLedgerModal('${r.id}')" class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline cursor-pointer text-right"><span>${escapeHtml(r.name)}</span><i data-lucide="history" class="w-3.5 h-3.5 text-indigo-500 no-print shrink-0"></i></button></td><td class="px-3 py-3 text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap" dir="ltr">${formatNum(r.startQty)}</td><td class="px-3 py-3 text-xs font-extrabold text-slate-800 dark:text-slate-200 tabular-nums whitespace-nowrap" dir="ltr">${formatNum(r.endQty)}</td><td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-lg ${qCls} text-xs font-extrabold tabular-nums" dir="ltr">${r.qtyDiff>0?'+':''}${formatNum(r.qtyDiff)}</span>${subLine}</td><td class="px-3 py-3 whitespace-nowrap">${priceCell}</td><td class="px-3 py-3 text-xs sm:text-sm font-extrabold ${mCls} tabular-nums whitespace-nowrap" dir="ltr">${r.moneyDiff>0?'+':''}${formatNum(r.moneyDiff)} د.ع</td></tr>`;
+}).join('');
+lucide.createIcons({nodes:[tb]});
+
+if(mc){
+mc.innerHTML=filtered.map((r,i)=>{
+const qCls=r.qtyDiff>0?'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400':r.qtyDiff<0?'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400':'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+const mCls=r.moneyDiff>0?'bg-emerald-50/80 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-500/30':r.moneyDiff<0?'bg-rose-50/80 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/70 dark:border-rose-500/30':'bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-800';
+const subParts=[];
+if(Math.abs(r.salesNet)>1e-9)subParts.push(`فرۆش: ${r.salesNet>0?'+':''}${formatNum(r.salesNet)}`);
+if(Math.abs(r.adjNet)>1e-9)subParts.push(`دەستکاری دەستی: ${r.adjNet>0?'+':''}${formatNum(r.adjNet)}`);
+return`<div class="p-4 space-y-2.5 ${r.missingPrice?'bg-amber-50/40 dark:bg-amber-500/5':''}"><div class="flex items-start justify-between gap-2"><button type="button" onclick="window.openItemLedgerModal('${r.id}')" class="min-w-0 text-right group cursor-pointer"><div class="flex items-center gap-1.5"><span class="text-[10px] font-bold text-slate-400 tabular-nums">#${i+1}</span><span class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 break-words">${escapeHtml(r.name)}</span><i data-lucide="history" class="w-3.5 h-3.5 text-indigo-500 shrink-0"></i></div></button>${r.missingPrice?'<span class="px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[10px] font-extrabold shrink-0">نرخ = 0 ⚠️</span>':`<span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold tabular-nums shrink-0" dir="ltr">نرخ: ${formatNum(r.unitPrice)}</span>`}</div><div class="grid grid-cols-3 gap-2 text-center"><div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-900/70"><div class="text-[10px] font-bold text-slate-400">سەرەتای ڕۆژ</div><div class="text-xs font-extrabold text-slate-600 dark:text-slate-300 tabular-nums mt-0.5" dir="ltr">${formatNum(r.startQty)}</div></div><div class="p-2 rounded-xl ${qCls}"><div class="text-[10px] font-bold opacity-80">جیاوازی بڕ</div><div class="text-xs font-extrabold tabular-nums mt-0.5" dir="ltr">${r.qtyDiff>0?'+':''}${formatNum(r.qtyDiff)}</div></div><div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-900/70"><div class="text-[10px] font-bold text-slate-400">ئێستا / کۆتایی</div><div class="text-xs font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5" dir="ltr">${formatNum(r.endQty)}</div></div></div><div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${mCls}"><span class="text-[11px] font-extrabold">جیاوازی پارە (Δبڕ × نرخ):</span><span class="text-xs sm:text-sm font-extrabold tabular-nums whitespace-nowrap" dir="ltr">${r.moneyDiff>0?'+':''}${formatNum(r.moneyDiff)} د.ع</span></div>${r.adjCount>0?`<div class="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 tabular-nums" dir="ltr">${subParts.join('  •  ')}</div>`:''}</div>`;
+}).join('');
+lucide.createIcons({nodes:[mc]});
+}
+};
+
+window.exportDailyDiffCSV=()=>{
+const{selDate,filtered}=getDailyDiffData();
+let sum=0;filtered.forEach(r=>{sum+=r.moneyDiff;});
+const h=['ناوی ئایتم','یەکە','بڕی سەرەتای ڕۆژ','بڕی کۆتایی / ئێستا','جیاوازی بڕ','جیاوازی فرۆشتن','دەستکاری دەستی','نرخی یەکە (د.ع)','جیاوازی پارە (د.ع)'];
+const rows=filtered.map(r=>[r.name,r.unit,r.startQty,r.endQty,r.qtyDiff,r.salesNet,r.adjNet,r.unitPrice,r.moneyDiff]);
+const tot=['کۆی گشتی جیاوازی پارە (د.ع)','','','','','','','',sum];
+const csv='\uFEFF'+[h,...rows,tot].map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=`daily_diff_${selDate}.csv`;a.click();showToast('فایلی ئێکسڵی جیاوازی ڕۆژانە دابەزێنرا');
+};
+
 
 function renderStaffTable(){const st=state.users.filter(u=>u.role==='staff'),tb=document.getElementById('staff-tbody');if(!st.length){tb.innerHTML=`<tr><td colspan="5" class="px-5 py-10 text-center text-sm text-slate-400">هیچ کارمەندێک زیاد نەکراوە.</td></tr>`;return;}tb.innerHTML=st.map(u=>`<tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold">${escapeHtml(u.displayName)}</td><td class="px-5 py-3.5 font-mono text-xs" dir="ltr">${escapeHtml(u.username)}</td><td class="px-5 py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${u.active?'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400':'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400'} text-xs font-bold">${u.active?'چالاک':'ڕاگیراو'}</span></td><td class="px-5 py-3.5 font-bold tabular-nums">${formatNum(state.sales.filter(s=>s.staffId===u.id).length)}</td><td class="px-5 py-3.5"><div class="flex flex-wrap items-center gap-2"><button type="button" onclick="window.openResetPassModal('${u.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold cursor-pointer">گۆڕینی ڕەمز</button><button type="button" onclick="window.toggleStaffActive('${u.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold cursor-pointer">${u.active?'ڕاگرتن':'چالاککردن'}</button><button type="button" onclick="window.deleteStaff('${u.id}')" class="p-1.5 rounded-lg text-rose-500 cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></td></tr>`).join('');lucide.createIcons({nodes:[tb]});}
 window.openAddStaffModal=()=>{document.getElementById('form-add-staff').reset();window.openModal('modal-add-staff');};
@@ -643,7 +815,7 @@ window.toggleTheme=()=>{const h=document.documentElement,d=h.classList.toggle('d
 window.toggleMobileDrawer=(o)=>document.getElementById('mobile-drawer-overlay')?.classList.toggle('hidden',!o);
 
 async function initDatabase(){const de=document.getElementById('header-today-date');if(de)de.textContent=getIraqTodayISO();if(navigator.share)document.getElementById('btn-native-share')?.classList.remove('hidden');updateSheetQueueBadge();window.addEventListener('online',()=>flushSheetQueue(true));setInterval(()=>flushSheetQueue(true),60000);
-setInterval(()=>{const nd=getIraqTodayISO();if(nd!==lastTrackedIraqDay){const wasToday=(state.invMoneyDate===lastTrackedIraqDay);lastTrackedIraqDay=nd;lastSyncedSnapshotKey='';if(wasToday)state.invMoneyDate=nd;const de=document.getElementById('header-today-date');if(de)de.textContent=nd;syncTodayWarehouseSnapshot(true);if(state.currentUser?.role==='manager')updateInvMoneyTotals();}},30000);try{const cfg=(typeof __firebase_config!=='undefined'&&__firebase_config)?JSON.parse(__firebase_config):DEFAULT_FIREBASE_CONFIG;const app=initializeApp(cfg);auth=getAuth(app);db=getFirestore(app);authUser=(typeof __initial_auth_token!=='undefined'&&__initial_auth_token)?(await signInWithCustomToken(auth,__initial_auth_token)).user:(await signInAnonymously(auth)).user;await seedIfEmptyFirestore();attachFirestoreListeners();}catch(err){state.useMemoryFallback=true;const st=document.getElementById('login-sync-text');if(st)st.textContent='دۆخی پاشەکەوتی ناوخۆیی (Offline)';loadLocalFallback();itemsLoadedOnce=true;snapshotsLoadedOnce=true;syncTodayWarehouseSnapshot();finishLoading();}}
+setInterval(()=>{const nd=getIraqTodayISO();if(nd!==lastTrackedIraqDay){const wasToday=(state.invMoneyDate===lastTrackedIraqDay),wasDiffToday=(state.dailyDiffDate===lastTrackedIraqDay);lastTrackedIraqDay=nd;lastSyncedSnapshotKey='';if(wasToday)state.invMoneyDate=nd;if(wasDiffToday)state.dailyDiffDate=nd;const de=document.getElementById('header-today-date');if(de)de.textContent=nd;syncTodayWarehouseSnapshot(true);if(state.currentUser?.role==='manager'){updateInvMoneyTotals();window.renderDailyDiffReport();}}},30000);try{const cfg=(typeof __firebase_config!=='undefined'&&__firebase_config)?JSON.parse(__firebase_config):DEFAULT_FIREBASE_CONFIG;const app=initializeApp(cfg);auth=getAuth(app);db=getFirestore(app);authUser=(typeof __initial_auth_token!=='undefined'&&__initial_auth_token)?(await signInWithCustomToken(auth,__initial_auth_token)).user:(await signInAnonymously(auth)).user;await seedIfEmptyFirestore();attachFirestoreListeners();}catch(err){state.useMemoryFallback=true;const st=document.getElementById('login-sync-text');if(st)st.textContent='دۆخی پاشەکەوتی ناوخۆیی (Offline)';loadLocalFallback();itemsLoadedOnce=true;snapshotsLoadedOnce=true;syncTodayWarehouseSnapshot();finishLoading();}}
 window.addEventListener('DOMContentLoaded',()=>{lucide.createIcons();initDatabase();if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}});
 </script>
 </body>
